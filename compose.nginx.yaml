@@ -1,0 +1,6 @@
+# Host Nginx handles TLS; only the application container is started.
+services:
+  web:
+    environment:
+      COOKIE_SECURE: "1"
+      TRUST_PROXY: "1"

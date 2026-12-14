@@ -6,6 +6,12 @@ Lloyds, NatWest, Revolut, Starling, Swedbank и Wise.
 В репозитории есть исходные движки, шрифты, графические ресурсы и по одному
 синтетическому JSON/PDF-примеру для каждого банка. Личные выписки и секреты в Git не входят.
 
+## Ubuntu + Nginx: statements.soft-projects.io
+
+Для сервера с Nginx и каталогом `/var/www/statements.soft-projects.io` используйте
+[отдельную инструкцию](deploy/ubuntu-nginx.md). В комплекте готовы конфиги домена,
+HTTPS, обновления сертификата и `.env`. Приложение остаётся в Docker, Nginx работает на хосте.
+
 ## Запуск на сервере
 
 Нужен Linux-сервер с Docker Engine и Docker Compose.

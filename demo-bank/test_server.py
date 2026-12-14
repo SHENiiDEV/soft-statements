@@ -23,3 +23,21 @@ def test_storage_survives_new_process_instance_and_revision_conflicts(tmp_path):
     assert two.save_if_revision('x',item,0)
     assert not one.save_if_revision('x',item,0)
     assert one['x']['_editor_revision']==1
+
+
+def test_explicit_proxy_mode_preserves_https_and_client_ip(tmp_path):
+    import os,subprocess,sys
+    from pathlib import Path
+    env={**os.environ,'TRUST_PROXY':'1','STATEMENTS_DB':str(tmp_path/'proxy.sqlite3'),'OPENAI_API_KEY':''}
+    script='''
+from app import app
+from flask import request
+@app.get('/_proxy_test')
+def proxy_test():
+    return {'secure':request.is_secure,'client':request.remote_addr}
+with app.test_client() as client:
+    r=client.get('/_proxy_test',headers={'X-Forwarded-Proto':'https','X-Forwarded-For':'198.51.100.10'})
+    assert r.json=={'secure':True,'client':'198.51.100.10'},r.json
+'''
+    result=subprocess.run([sys.executable,'-c',script],cwd=Path(__file__).parent,env=env,capture_output=True,text=True)
+    assert result.returncode==0,result.stderr

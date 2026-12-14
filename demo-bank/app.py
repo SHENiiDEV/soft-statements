@@ -52,6 +52,11 @@ app.config.update(SECRET_KEY=os.environ.get("SECRET_KEY") or secrets.token_hex(3
                   SESSION_COOKIE_SECURE=os.environ.get("COOKIE_SECURE", "0") == "1",
                   MAX_CONTENT_LENGTH=2 * 1024 * 1024)
 
+# Trust exactly one proxy only when explicitly enabled. The published port is loopback-only.
+if os.environ.get('TRUST_PROXY','0') == '1':
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app,x_for=1,x_proto=1,x_host=0,x_port=0,x_prefix=0)
+
 # Shared across workers; each authenticated browser has its own document workspace.
 from statement_store import StatementStore, workspace_id
 STATEMENTS = StatementStore(os.environ.get('STATEMENTS_DB') or Path(__file__).parent/'data'/'statements.sqlite3')
