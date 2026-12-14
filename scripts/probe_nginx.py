@@ -6,10 +6,14 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args): return None
 opener=urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx),
     urllib.request.HTTPCookieProcessor(jar),NoRedirect())
-def request(path,secure=True,data=None):
+def request(path,secure=True,data=None,json_data=None):
     url=('https' if secure else 'http')+'://127.0.0.1'+path
-    req=urllib.request.Request(url,data=data,headers={'Host':'statements.soft-projects.io'})
-    try: return opener.open(req,timeout=10)
+    headers={'Host':'statements.soft-projects.io'}
+    if json_data is not None:
+        data=json.dumps(json_data).encode()
+        headers['Content-Type']='application/json'
+    req=urllib.request.Request(url,data=data,headers=headers)
+    try: return opener.open(req,timeout=120)
     except urllib.error.HTTPError as error: return error
 r=request('/',False)
 assert r.status==308 and r.headers['Location']=='https://statements.soft-projects.io/'
@@ -25,8 +29,16 @@ assert list(jar) and all(c.secure for c in jar)
 assert request('/').status==200
 assert request('/static/editor.js').status==200
 assert request('/').headers['Strict-Transport-Security']=='max-age=15552000'
+# Exercise Node + patched Qt and persistent SQLite under the actual service sandbox.
+samples=json.load(request('/api/banks/swedbank/samples'))
+sample=next(s for s in samples if s['kind']=='json')
+data=json.load(request('/api/banks/swedbank/samples/'+sample['id']))
+preview=request('/api/native/preview',json_data={'bank_id':'swedbank','data':data})
+assert preview.status==201,preview.read()
+pdf=request(json.load(preview)['pdf_url'])
+assert pdf.status==200 and pdf.read().startswith(b'%PDF-')
 # Rate limiting applies to login POSTs while ordinary page loads remain available.
 statuses=[request('/login',data=b'user=invalid&password=invalid').status for _ in range(14)]
 assert 429 in statuses,statuses
 assert request('/login').status==200
-print('Nginx: TLS, redirect, ACME, protected files, login, secure session and rate limit passed')
+print('Nginx: TLS, redirect, ACME, protected files, login, secure session, native PDF and rate limit passed')
