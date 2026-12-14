@@ -1,0 +1,566 @@
+{
+  "account_name": "Test Example",
+  "recipient_address": [
+    "Test Example",
+    "1 Example Street, Test City"
+  ],
+  "sortcode": "00-00-00",
+  "account_number": "92695467",
+  "iban": "GB09DEMO27450792695467",
+  "bic": "DEMOZZXX",
+  "statement_period": "01 September 2026 to 30 September 2026",
+  "brought_forward_date": "01 Sep 26",
+  "opening_balance": "100.00",
+  "transactions": [
+    {
+      "date": "01 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "3.54",
+      "balance": "96.46",
+      "type": ")))"
+    },
+    {
+      "date": "01 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "45.14",
+      "balance": "51.32",
+      "type": ")))"
+    },
+    {
+      "date": "02 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "6.02",
+      "balance": "45.30",
+      "type": ")))"
+    },
+    {
+      "date": "02 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "7.74",
+      "balance": "37.56",
+      "type": ")))"
+    },
+    {
+      "date": "03 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "2.59",
+      "balance": "34.97",
+      "type": ")))"
+    },
+    {
+      "date": "03 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "68.31",
+      "balance": "-33.34",
+      "type": ")))"
+    },
+    {
+      "date": "04 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "3.95",
+      "balance": "-37.29",
+      "type": ")))"
+    },
+    {
+      "date": "04 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "15.93",
+      "balance": "-53.22",
+      "type": ")))"
+    },
+    {
+      "date": "05 Sep 26",
+      "description": [
+        "Example Software Ltd",
+        "Salary · Example Software Ltd"
+      ],
+      "paid_in": "1500.50",
+      "paid_out": null,
+      "balance": "1447.28",
+      "type": "CR"
+    },
+    {
+      "date": "06 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "19.75",
+      "balance": "1427.53",
+      "type": ")))"
+    },
+    {
+      "date": "07 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "3.47",
+      "balance": "1424.06",
+      "type": ")))"
+    },
+    {
+      "date": "07 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "65.95",
+      "balance": "1358.11",
+      "type": ")))"
+    },
+    {
+      "date": "08 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "4.86",
+      "balance": "1353.25",
+      "type": ")))"
+    },
+    {
+      "date": "08 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "69.21",
+      "balance": "1284.04",
+      "type": ")))"
+    },
+    {
+      "date": "09 Sep 26",
+      "description": [
+        "Brightspark Energy",
+        "Direct debit · Utilities"
+      ],
+      "paid_in": null,
+      "paid_out": "96.23",
+      "balance": "1187.81",
+      "type": ")))"
+    },
+    {
+      "date": "09 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "2.52",
+      "balance": "1185.29",
+      "type": ")))"
+    },
+    {
+      "date": "09 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "15.51",
+      "balance": "1169.78",
+      "type": ")))"
+    },
+    {
+      "date": "10 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "5.28",
+      "balance": "1164.50",
+      "type": ")))"
+    },
+    {
+      "date": "11 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "3.10",
+      "balance": "1161.40",
+      "type": ")))"
+    },
+    {
+      "date": "11 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "56.68",
+      "balance": "1104.72",
+      "type": ")))"
+    },
+    {
+      "date": "12 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "37.43",
+      "balance": "1067.29",
+      "type": ")))"
+    },
+    {
+      "date": "13 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "70.58",
+      "balance": "996.71",
+      "type": ")))"
+    },
+    {
+      "date": "14 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "5.50",
+      "balance": "991.21",
+      "type": ")))"
+    },
+    {
+      "date": "14 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "33.35",
+      "balance": "957.86",
+      "type": ")))"
+    },
+    {
+      "date": "15 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "2.52",
+      "balance": "955.34",
+      "type": ")))"
+    },
+    {
+      "date": "15 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "15.96",
+      "balance": "939.38",
+      "type": ")))"
+    },
+    {
+      "date": "16 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "4.06",
+      "balance": "935.32",
+      "type": ")))"
+    },
+    {
+      "date": "16 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "26.41",
+      "balance": "908.91",
+      "type": ")))"
+    },
+    {
+      "date": "17 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "5.37",
+      "balance": "903.54",
+      "type": ")))"
+    },
+    {
+      "date": "17 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "53.27",
+      "balance": "850.27",
+      "type": ")))"
+    },
+    {
+      "date": "18 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "4.01",
+      "balance": "846.26",
+      "type": ")))"
+    },
+    {
+      "date": "18 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "66.75",
+      "balance": "779.51",
+      "type": ")))"
+    },
+    {
+      "date": "19 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "69.10",
+      "balance": "710.41",
+      "type": ")))"
+    },
+    {
+      "date": "21 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "5.55",
+      "balance": "704.86",
+      "type": ")))"
+    },
+    {
+      "date": "21 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "60.84",
+      "balance": "644.02",
+      "type": ")))"
+    },
+    {
+      "date": "22 Sep 26",
+      "description": [
+        "Cloudhop Mobile",
+        "Direct debit · Telecom"
+      ],
+      "paid_in": null,
+      "paid_out": "11.26",
+      "balance": "632.76",
+      "type": ")))"
+    },
+    {
+      "date": "22 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "5.61",
+      "balance": "627.15",
+      "type": ")))"
+    },
+    {
+      "date": "22 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "20.32",
+      "balance": "606.83",
+      "type": ")))"
+    },
+    {
+      "date": "23 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "5.37",
+      "balance": "601.46",
+      "type": ")))"
+    },
+    {
+      "date": "23 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "56.49",
+      "balance": "544.97",
+      "type": ")))"
+    },
+    {
+      "date": "24 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "5.85",
+      "balance": "539.12",
+      "type": ")))"
+    },
+    {
+      "date": "25 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "50.97",
+      "balance": "488.15",
+      "type": ")))"
+    },
+    {
+      "date": "26 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "39.48",
+      "balance": "448.67",
+      "type": ")))"
+    },
+    {
+      "date": "27 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "49.19",
+      "balance": "399.48",
+      "type": ")))"
+    },
+    {
+      "date": "28 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "4.48",
+      "balance": "395.00",
+      "type": ")))"
+    },
+    {
+      "date": "28 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "27.10",
+      "balance": "367.90",
+      "type": ")))"
+    },
+    {
+      "date": "29 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "5.39",
+      "balance": "362.51",
+      "type": ")))"
+    },
+    {
+      "date": "29 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "34.49",
+      "balance": "328.02",
+      "type": ")))"
+    },
+    {
+      "date": "30 Sep 26",
+      "description": [
+        "Copper Kettle Cafe",
+        "Card payment · Cafe"
+      ],
+      "paid_in": null,
+      "paid_out": "3.78",
+      "balance": "324.24",
+      "type": ")))"
+    },
+    {
+      "date": "30 Sep 26",
+      "description": [
+        "Moonberry Grocers",
+        "Card payment · Groceries"
+      ],
+      "paid_in": null,
+      "paid_out": "52.17",
+      "balance": "272.07",
+      "type": ")))"
+    }
+  ]
+}

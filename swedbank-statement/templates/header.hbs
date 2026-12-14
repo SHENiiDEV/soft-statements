@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    @font-face {
+      font-family: 'SwedbankSans-Regular';
+      src: url('file://{{{assetsDir}}}/SwedbankSans-Regular.ttf') format('truetype'),
+           url('data:font/truetype;charset=utf-8;base64,{{{swedbankRegularFontBase64}}}') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      color: #000000;
+      background: transparent;
+      padding-top: 22pt;
+      width: 100%;
+    }
+    .header-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .col-left {
+      width: 60%;
+      vertical-align: top;
+      text-align: left;
+    }
+    .col-right {
+      width: 40%;
+      vertical-align: top;
+      text-align: right;
+    }
+    .title {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 24pt;
+      font-weight: normal;
+      color: #000000;
+      line-height: 1.0;
+      margin-top: 0;
+      margin-left: 1.6pt;
+      margin-bottom: 0.5mm;
+      letter-spacing: -0.2px;
+    }
+    .info-lines {
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      line-height: 11.5pt;
+      color: #000000;
+      white-space: nowrap;
+      padding-left: 4.3pt;
+    }
+    .logo-container {
+      margin-bottom: 0.5mm;
+      text-align: right;
+    }
+    .logo-img {
+      height: 6.35mm;
+      max-height: 18pt;
+      width: auto;
+      display: inline-block;
+      vertical-align: top;
+    }
+  </style>
+</head>
+<body>
+  <table class="header-table">
+    <tr>
+      <td class="col-left">
+        {{#if isLatvian}}
+        <div class="title">{{#if title}}{{title}}{{else}}{{labels.title}}{{/if}}</div>
+        {{else}}
+        <div class="title-svg-container">
+          <img src="file://{{assetsDir}}/title_account_statement.svg" alt="Account statement" style="width: 195.63pt; height: 17.58pt; display: block; margin-left: 1.6pt; margin-bottom: 2.5pt;">
+        </div>
+        {{/if}}
+        <div class="info-lines">
+          <div>{{customer.name}}</div>
+          <div>{{customer.personalCode}}</div>
+          <div>{{customer.address}}</div>
+          <div>{{labels.accountPrefix}} {{customer.account}}</div>
+          <div>{{labels.periodPrefix}} {{customer.period}}</div>
+        </div>
+      </td>
+      <td class="col-right">
+        <div class="logo-container">
+          <img class="logo-img" src="file://{{assetsDir}}/logo-trimmed.png" alt="Swedbank">
+        </div>
+        <div class="info-lines">
+          <div>{{bank.name}}</div>
+          <div>{{{bank.addressHtml}}}</div>
+          {{#if bank.swiftFirst}}
+          <div>{{labels.swiftPrefix}} {{bank.swiftBic}}</div>
+          <div>{{labels.registerCodePrefix}} {{bank.registerCode}}</div>
+          {{else}}
+          {{#if isLatvian}}
+          <div>{{labels.swiftPrefix}} {{bank.swiftBic}}</div>
+          <div>{{labels.registerCodePrefix}} {{bank.registerCode}}</div>
+          {{else}}
+          <div>{{labels.registerCodePrefix}} {{bank.registerCode}}</div>
+          <div>{{labels.swiftPrefix}} {{bank.swiftBic}}</div>
+          {{/if}}
+          {{/if}}
+        </div>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

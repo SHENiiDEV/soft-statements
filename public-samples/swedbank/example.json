@@ -1,0 +1,435 @@
+{
+  "language": "en",
+  "title": "Account statement",
+  "currency": "EUR",
+  "meta": {
+    "generatedAt": "2026-10-01 12:00"
+  },
+  "labels": {
+    "debitTurnover": "Debit turnover EUR",
+    "creditTurnover": "Credit turnover EUR"
+  },
+  "customer": {
+    "name": "Test Example",
+    "address": "1 Example Street, Test City",
+    "personalCode": "SAMPLE",
+    "account": "EE95DEMO044433488411",
+    "period": "01.09.2026 - 30.09.2026"
+  },
+  "bank": {
+    "name": "Swedbank",
+    "address": "Test sample",
+    "registerCode": "SAMPLE",
+    "swiftBic": "DEMOZZXX"
+  },
+  "summary": {
+    "openingBalanceDate": "01.09.2026",
+    "openingBalance": "100.00",
+    "closingBalanceDate": "30.09.2026",
+    "closingBalance": "177.18",
+    "debitTurnover": "1423.32",
+    "creditTurnover": "1500.50"
+  },
+  "transactions": [
+    {
+      "index": 1,
+      "date": "01.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-3.92",
+      "balance": "96.08"
+    },
+    {
+      "index": 2,
+      "date": "01.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-84.68",
+      "balance": "11.40"
+    },
+    {
+      "index": 3,
+      "date": "02.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-7.40",
+      "balance": "4.00"
+    },
+    {
+      "index": 4,
+      "date": "02.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-9.88",
+      "balance": "-5.88"
+    },
+    {
+      "index": 5,
+      "date": "03.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-2.97",
+      "balance": "-8.85"
+    },
+    {
+      "index": 6,
+      "date": "03.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-51.71",
+      "balance": "-60.56"
+    },
+    {
+      "index": 7,
+      "date": "04.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-4.33",
+      "balance": "-64.89"
+    },
+    {
+      "index": 8,
+      "date": "04.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-56.08",
+      "balance": "-120.97"
+    },
+    {
+      "index": 9,
+      "date": "05.09.2026",
+      "party": "Pilvelind Mobiil",
+      "details": "Direct debit · Telecom",
+      "amount": "-24.51",
+      "balance": "-145.48"
+    },
+    {
+      "index": 10,
+      "date": "05.09.2026",
+      "party": "Example Software Ltd",
+      "details": "Töötasu · Example Software Ltd",
+      "amount": "1500.50",
+      "balance": "1355.02"
+    },
+    {
+      "index": 11,
+      "date": "06.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-82.33",
+      "balance": "1272.69"
+    },
+    {
+      "index": 12,
+      "date": "07.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-3.85",
+      "balance": "1268.84"
+    },
+    {
+      "index": 13,
+      "date": "07.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-37.27",
+      "balance": "1231.57"
+    },
+    {
+      "index": 14,
+      "date": "08.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-5.24",
+      "balance": "1226.33"
+    },
+    {
+      "index": 15,
+      "date": "08.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-40.58",
+      "balance": "1185.75"
+    },
+    {
+      "index": 16,
+      "date": "09.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-2.90",
+      "balance": "1182.85"
+    },
+    {
+      "index": 17,
+      "date": "09.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-34.46",
+      "balance": "1148.39"
+    },
+    {
+      "index": 18,
+      "date": "10.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-5.66",
+      "balance": "1142.73"
+    },
+    {
+      "index": 19,
+      "date": "11.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-3.48",
+      "balance": "1139.25"
+    },
+    {
+      "index": 20,
+      "date": "11.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-61.10",
+      "balance": "1078.15"
+    },
+    {
+      "index": 21,
+      "date": "12.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-26.32",
+      "balance": "1051.83"
+    },
+    {
+      "index": 22,
+      "date": "13.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-47.23",
+      "balance": "1004.60"
+    },
+    {
+      "index": 23,
+      "date": "14.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-5.88",
+      "balance": "998.72"
+    },
+    {
+      "index": 24,
+      "date": "14.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-20.90",
+      "balance": "977.82"
+    },
+    {
+      "index": 25,
+      "date": "15.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-2.90",
+      "balance": "974.92"
+    },
+    {
+      "index": 26,
+      "date": "15.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-19.33",
+      "balance": "955.59"
+    },
+    {
+      "index": 27,
+      "date": "16.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-4.44",
+      "balance": "951.15"
+    },
+    {
+      "index": 28,
+      "date": "16.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-85.87",
+      "balance": "865.28"
+    },
+    {
+      "index": 29,
+      "date": "17.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-5.75",
+      "balance": "859.53"
+    },
+    {
+      "index": 30,
+      "date": "17.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-77.32",
+      "balance": "782.21"
+    },
+    {
+      "index": 31,
+      "date": "18.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-4.39",
+      "balance": "777.82"
+    },
+    {
+      "index": 32,
+      "date": "18.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-40.95",
+      "balance": "736.87"
+    },
+    {
+      "index": 33,
+      "date": "19.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-69.18",
+      "balance": "667.69"
+    },
+    {
+      "index": 34,
+      "date": "21.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-5.93",
+      "balance": "661.76"
+    },
+    {
+      "index": 35,
+      "date": "21.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-81.97",
+      "balance": "579.79"
+    },
+    {
+      "index": 36,
+      "date": "22.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-7.29",
+      "balance": "572.50"
+    },
+    {
+      "index": 37,
+      "date": "22.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-44.81",
+      "balance": "527.69"
+    },
+    {
+      "index": 38,
+      "date": "23.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-5.75",
+      "balance": "521.94"
+    },
+    {
+      "index": 39,
+      "date": "23.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-11.44",
+      "balance": "510.50"
+    },
+    {
+      "index": 40,
+      "date": "24.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-6.23",
+      "balance": "504.27"
+    },
+    {
+      "index": 41,
+      "date": "25.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-44.08",
+      "balance": "460.19"
+    },
+    {
+      "index": 42,
+      "date": "26.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-17.64",
+      "balance": "442.55"
+    },
+    {
+      "index": 43,
+      "date": "27.09.2026",
+      "party": "Virmaline Energia Demo",
+      "details": "Direct debit · Utilities",
+      "amount": "-60.45",
+      "balance": "382.10"
+    },
+    {
+      "index": 44,
+      "date": "27.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-13.14",
+      "balance": "368.96"
+    },
+    {
+      "index": 45,
+      "date": "28.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-4.86",
+      "balance": "364.10"
+    },
+    {
+      "index": 46,
+      "date": "28.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-46.99",
+      "balance": "317.11"
+    },
+    {
+      "index": 47,
+      "date": "29.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-7.23",
+      "balance": "309.88"
+    },
+    {
+      "index": 48,
+      "date": "29.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-43.10",
+      "balance": "266.78"
+    },
+    {
+      "index": 49,
+      "date": "30.09.2026",
+      "party": "Kohvik Udusulg",
+      "details": "Card payment · Cafe",
+      "amount": "-4.16",
+      "balance": "262.62"
+    },
+    {
+      "index": 50,
+      "date": "30.09.2026",
+      "party": "Kuukala Toidupood",
+      "details": "Card payment · Groceries",
+      "amount": "-85.44",
+      "balance": "177.18"
+    }
+  ]
+}

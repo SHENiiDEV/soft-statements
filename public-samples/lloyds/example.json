@@ -1,0 +1,430 @@
+{
+  "customer": {
+    "name": "Test Example",
+    "address_lines": [
+      "1 Example Street, Test City"
+    ]
+  },
+  "account": {
+    "account_name": "Test Example",
+    "account_number": "44895899",
+    "sort_code": "00-00-00",
+    "iban": "GB37DEMO03299044895899",
+    "bic": "DEMOZZXX"
+  },
+  "statement_info": {
+    "statement_date": "30 September 2026",
+    "period_from": "01 September 2026",
+    "period_to": "30 September 2026"
+  },
+  "summary": {
+    "money_in": "1500.50",
+    "money_out": "1328.43",
+    "balance_start": "100.00",
+    "balance_end": "272.07",
+    "balance_start_date": "01 September 2026",
+    "balance_end_date": "30 September 2026"
+  },
+  "transactions": [
+    {
+      "date": "01 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "3.54",
+      "balance": "96.46",
+      "type": "DEB"
+    },
+    {
+      "date": "01 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "45.14",
+      "balance": "51.32",
+      "type": "DEB"
+    },
+    {
+      "date": "02 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "6.02",
+      "balance": "45.30",
+      "type": "DEB"
+    },
+    {
+      "date": "02 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "7.74",
+      "balance": "37.56",
+      "type": "DEB"
+    },
+    {
+      "date": "03 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "2.59",
+      "balance": "34.97",
+      "type": "DEB"
+    },
+    {
+      "date": "03 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "68.31",
+      "balance": "-33.34",
+      "type": "DEB"
+    },
+    {
+      "date": "04 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "3.95",
+      "balance": "-37.29",
+      "type": "DEB"
+    },
+    {
+      "date": "04 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "15.93",
+      "balance": "-53.22",
+      "type": "DEB"
+    },
+    {
+      "date": "05 Sep 26",
+      "description": "Example Software Ltd",
+      "money_in": "1500.50",
+      "money_out": null,
+      "balance": "1447.28",
+      "type": "BGC"
+    },
+    {
+      "date": "06 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "19.75",
+      "balance": "1427.53",
+      "type": "DEB"
+    },
+    {
+      "date": "07 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "3.47",
+      "balance": "1424.06",
+      "type": "DEB"
+    },
+    {
+      "date": "07 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "65.95",
+      "balance": "1358.11",
+      "type": "DEB"
+    },
+    {
+      "date": "08 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "4.86",
+      "balance": "1353.25",
+      "type": "DEB"
+    },
+    {
+      "date": "08 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "69.21",
+      "balance": "1284.04",
+      "type": "DEB"
+    },
+    {
+      "date": "09 Sep 26",
+      "description": "Brightspark Energy",
+      "money_in": null,
+      "money_out": "96.23",
+      "balance": "1187.81",
+      "type": "DEB"
+    },
+    {
+      "date": "09 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "2.52",
+      "balance": "1185.29",
+      "type": "DEB"
+    },
+    {
+      "date": "09 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "15.51",
+      "balance": "1169.78",
+      "type": "DEB"
+    },
+    {
+      "date": "10 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "5.28",
+      "balance": "1164.50",
+      "type": "DEB"
+    },
+    {
+      "date": "11 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "3.10",
+      "balance": "1161.40",
+      "type": "DEB"
+    },
+    {
+      "date": "11 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "56.68",
+      "balance": "1104.72",
+      "type": "DEB"
+    },
+    {
+      "date": "12 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "37.43",
+      "balance": "1067.29",
+      "type": "DEB"
+    },
+    {
+      "date": "13 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "70.58",
+      "balance": "996.71",
+      "type": "DEB"
+    },
+    {
+      "date": "14 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "5.50",
+      "balance": "991.21",
+      "type": "DEB"
+    },
+    {
+      "date": "14 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "33.35",
+      "balance": "957.86",
+      "type": "DEB"
+    },
+    {
+      "date": "15 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "2.52",
+      "balance": "955.34",
+      "type": "DEB"
+    },
+    {
+      "date": "15 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "15.96",
+      "balance": "939.38",
+      "type": "DEB"
+    },
+    {
+      "date": "16 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "4.06",
+      "balance": "935.32",
+      "type": "DEB"
+    },
+    {
+      "date": "16 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "26.41",
+      "balance": "908.91",
+      "type": "DEB"
+    },
+    {
+      "date": "17 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "5.37",
+      "balance": "903.54",
+      "type": "DEB"
+    },
+    {
+      "date": "17 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "53.27",
+      "balance": "850.27",
+      "type": "DEB"
+    },
+    {
+      "date": "18 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "4.01",
+      "balance": "846.26",
+      "type": "DEB"
+    },
+    {
+      "date": "18 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "66.75",
+      "balance": "779.51",
+      "type": "DEB"
+    },
+    {
+      "date": "19 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "69.10",
+      "balance": "710.41",
+      "type": "DEB"
+    },
+    {
+      "date": "21 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "5.55",
+      "balance": "704.86",
+      "type": "DEB"
+    },
+    {
+      "date": "21 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "60.84",
+      "balance": "644.02",
+      "type": "DEB"
+    },
+    {
+      "date": "22 Sep 26",
+      "description": "Cloudhop Mobile",
+      "money_in": null,
+      "money_out": "11.26",
+      "balance": "632.76",
+      "type": "DEB"
+    },
+    {
+      "date": "22 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "5.61",
+      "balance": "627.15",
+      "type": "DEB"
+    },
+    {
+      "date": "22 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "20.32",
+      "balance": "606.83",
+      "type": "DEB"
+    },
+    {
+      "date": "23 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "5.37",
+      "balance": "601.46",
+      "type": "DEB"
+    },
+    {
+      "date": "23 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "56.49",
+      "balance": "544.97",
+      "type": "DEB"
+    },
+    {
+      "date": "24 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "5.85",
+      "balance": "539.12",
+      "type": "DEB"
+    },
+    {
+      "date": "25 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "50.97",
+      "balance": "488.15",
+      "type": "DEB"
+    },
+    {
+      "date": "26 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "39.48",
+      "balance": "448.67",
+      "type": "DEB"
+    },
+    {
+      "date": "27 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "49.19",
+      "balance": "399.48",
+      "type": "DEB"
+    },
+    {
+      "date": "28 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "4.48",
+      "balance": "395.00",
+      "type": "DEB"
+    },
+    {
+      "date": "28 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "27.10",
+      "balance": "367.90",
+      "type": "DEB"
+    },
+    {
+      "date": "29 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "5.39",
+      "balance": "362.51",
+      "type": "DEB"
+    },
+    {
+      "date": "29 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "34.49",
+      "balance": "328.02",
+      "type": "DEB"
+    },
+    {
+      "date": "30 Sep 26",
+      "description": "Copper Kettle Cafe",
+      "money_in": null,
+      "money_out": "3.78",
+      "balance": "324.24",
+      "type": "DEB"
+    },
+    {
+      "date": "30 Sep 26",
+      "description": "Moonberry Grocers",
+      "money_in": null,
+      "money_out": "52.17",
+      "balance": "272.07",
+      "type": "DEB"
+    }
+  ]
+}

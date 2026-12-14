@@ -1,0 +1,327 @@
+{
+  "account_holder": "Test Example",
+  "recipient_name": "Test Example",
+  "customer_address": {
+    "recipient_name": "Test Example",
+    "lines": [
+      "1 Example Street, Test City"
+    ]
+  },
+  "account_details": {
+    "account_name": "Test Example",
+    "account_number": "11172726",
+    "sort_code": "00-00-00",
+    "iban": "GB52DEMO66356411172726",
+    "bic": "DEMOZZXX"
+  },
+  "period": "01 September 2026 - 30 September 2026",
+  "currency": {
+    "code": "GBP",
+    "symbol": "£"
+  },
+  "summary": {
+    "opening_balance": "100.00"
+  },
+  "transactions": [
+    {
+      "date": "01 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-3.54"
+    },
+    {
+      "date": "01 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-45.14"
+    },
+    {
+      "date": "02 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-6.02"
+    },
+    {
+      "date": "02 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-7.74"
+    },
+    {
+      "date": "03 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-2.59"
+    },
+    {
+      "date": "03 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-68.31"
+    },
+    {
+      "date": "04 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-3.95"
+    },
+    {
+      "date": "04 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-15.93"
+    },
+    {
+      "date": "05 Sep 2026",
+      "description": "Example Software Ltd",
+      "type": "Salary · Example Software Ltd",
+      "amount": "1500.50"
+    },
+    {
+      "date": "06 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-19.75"
+    },
+    {
+      "date": "07 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-3.47"
+    },
+    {
+      "date": "07 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-65.95"
+    },
+    {
+      "date": "08 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-4.86"
+    },
+    {
+      "date": "08 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-69.21"
+    },
+    {
+      "date": "09 Sep 2026",
+      "description": "Brightspark Energy",
+      "type": "Direct debit · Utilities",
+      "amount": "-96.23"
+    },
+    {
+      "date": "09 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-2.52"
+    },
+    {
+      "date": "09 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-15.51"
+    },
+    {
+      "date": "10 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-5.28"
+    },
+    {
+      "date": "11 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-3.10"
+    },
+    {
+      "date": "11 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-56.68"
+    },
+    {
+      "date": "12 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-37.43"
+    },
+    {
+      "date": "13 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-70.58"
+    },
+    {
+      "date": "14 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-5.50"
+    },
+    {
+      "date": "14 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-33.35"
+    },
+    {
+      "date": "15 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-2.52"
+    },
+    {
+      "date": "15 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-15.96"
+    },
+    {
+      "date": "16 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-4.06"
+    },
+    {
+      "date": "16 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-26.41"
+    },
+    {
+      "date": "17 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-5.37"
+    },
+    {
+      "date": "17 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-53.27"
+    },
+    {
+      "date": "18 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-4.01"
+    },
+    {
+      "date": "18 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-66.75"
+    },
+    {
+      "date": "19 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-69.10"
+    },
+    {
+      "date": "21 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-5.55"
+    },
+    {
+      "date": "21 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-60.84"
+    },
+    {
+      "date": "22 Sep 2026",
+      "description": "Cloudhop Mobile",
+      "type": "Direct debit · Telecom",
+      "amount": "-11.26"
+    },
+    {
+      "date": "22 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-5.61"
+    },
+    {
+      "date": "22 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-20.32"
+    },
+    {
+      "date": "23 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-5.37"
+    },
+    {
+      "date": "23 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-56.49"
+    },
+    {
+      "date": "24 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-5.85"
+    },
+    {
+      "date": "25 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-50.97"
+    },
+    {
+      "date": "26 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-39.48"
+    },
+    {
+      "date": "27 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-49.19"
+    },
+    {
+      "date": "28 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-4.48"
+    },
+    {
+      "date": "28 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-27.10"
+    },
+    {
+      "date": "29 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-5.39"
+    },
+    {
+      "date": "29 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-34.49"
+    },
+    {
+      "date": "30 Sep 2026",
+      "description": "Copper Kettle Cafe",
+      "type": "Card payment · Cafe",
+      "amount": "-3.78"
+    },
+    {
+      "date": "30 Sep 2026",
+      "description": "Moonberry Grocers",
+      "type": "Card payment · Groceries",
+      "amount": "-52.17"
+    }
+  ]
+}

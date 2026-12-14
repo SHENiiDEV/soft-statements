@@ -1,0 +1,548 @@
+{
+  "account_info": {
+    "numar_extras": "1",
+    "data_extras": "30.09.2026",
+    "numar_cont": "RO26DEMO4373290670466301",
+    "valuta": "RON",
+    "nume_cont": "Cont curent",
+    "titular_cont": "Test Example",
+    "cui": "SAMPLE",
+    "adresa_line1": "1 Example Street, Test City",
+    "adresa_line2": ""
+  },
+  "summary": {
+    "sold_initial": "100.00",
+    "data_start": "01.09.2026",
+    "data_end": "30.09.2026"
+  },
+  "transactions": [
+    {
+      "date": "01.09.2026",
+      "reference": "1",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-23.88"
+    },
+    {
+      "date": "01.09.2026",
+      "reference": "2",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-214.86"
+    },
+    {
+      "date": "02.09.2026",
+      "reference": "3",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-26.28"
+    },
+    {
+      "date": "02.09.2026",
+      "reference": "4",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-232.34"
+    },
+    {
+      "date": "03.09.2026",
+      "reference": "5",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-28.06"
+    },
+    {
+      "date": "03.09.2026",
+      "reference": "6",
+      "beneficiary_lines": [
+        "Brightspark Energy"
+      ],
+      "details_lines": [
+        "Direct debit · Utilities"
+      ],
+      "amount": "-271.43"
+    },
+    {
+      "date": "04.09.2026",
+      "reference": "7",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-26.58"
+    },
+    {
+      "date": "04.09.2026",
+      "reference": "8",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-337.35"
+    },
+    {
+      "date": "05.09.2026",
+      "reference": "9",
+      "beneficiary_lines": [
+        "Example Software Ltd"
+      ],
+      "details_lines": [
+        "Salariu · Example Software Ltd"
+      ],
+      "amount": "1500.50"
+    },
+    {
+      "date": "05.09.2026",
+      "reference": "10",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-368.06"
+    },
+    {
+      "date": "06.09.2026",
+      "reference": "11",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-109.73"
+    },
+    {
+      "date": "07.09.2026",
+      "reference": "12",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-31.31"
+    },
+    {
+      "date": "07.09.2026",
+      "reference": "13",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-439.09"
+    },
+    {
+      "date": "08.09.2026",
+      "reference": "14",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-15.72"
+    },
+    {
+      "date": "08.09.2026",
+      "reference": "15",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-285.04"
+    },
+    {
+      "date": "09.09.2026",
+      "reference": "16",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-27.31"
+    },
+    {
+      "date": "09.09.2026",
+      "reference": "17",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-387.57"
+    },
+    {
+      "date": "10.09.2026",
+      "reference": "18",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-15.34"
+    },
+    {
+      "date": "11.09.2026",
+      "reference": "19",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-21.83"
+    },
+    {
+      "date": "11.09.2026",
+      "reference": "20",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-252.43"
+    },
+    {
+      "date": "12.09.2026",
+      "reference": "21",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-113.31"
+    },
+    {
+      "date": "14.09.2026",
+      "reference": "22",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-22.03"
+    },
+    {
+      "date": "14.09.2026",
+      "reference": "23",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-196.92"
+    },
+    {
+      "date": "15.09.2026",
+      "reference": "24",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-23.88"
+    },
+    {
+      "date": "15.09.2026",
+      "reference": "25",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-411.82"
+    },
+    {
+      "date": "16.09.2026",
+      "reference": "26",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-27.44"
+    },
+    {
+      "date": "16.09.2026",
+      "reference": "27",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-358.49"
+    },
+    {
+      "date": "17.09.2026",
+      "reference": "28",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-27.05"
+    },
+    {
+      "date": "17.09.2026",
+      "reference": "29",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-122.41"
+    },
+    {
+      "date": "18.09.2026",
+      "reference": "30",
+      "beneficiary_lines": [
+        "Cloudhop Mobile"
+      ],
+      "details_lines": [
+        "Direct debit · Telecom"
+      ],
+      "amount": "-159.60"
+    },
+    {
+      "date": "18.09.2026",
+      "reference": "31",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-23.43"
+    },
+    {
+      "date": "18.09.2026",
+      "reference": "32",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-400.31"
+    },
+    {
+      "date": "19.09.2026",
+      "reference": "33",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-385.81"
+    },
+    {
+      "date": "20.09.2026",
+      "reference": "34",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-393.43"
+    },
+    {
+      "date": "21.09.2026",
+      "reference": "35",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-19.50"
+    },
+    {
+      "date": "21.09.2026",
+      "reference": "36",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-301.48"
+    },
+    {
+      "date": "22.09.2026",
+      "reference": "37",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-31.43"
+    },
+    {
+      "date": "22.09.2026",
+      "reference": "38",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-379.19"
+    },
+    {
+      "date": "23.09.2026",
+      "reference": "39",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-35.31"
+    },
+    {
+      "date": "24.09.2026",
+      "reference": "40",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-25.78"
+    },
+    {
+      "date": "24.09.2026",
+      "reference": "41",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-202.46"
+    },
+    {
+      "date": "27.09.2026",
+      "reference": "42",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-261.56"
+    },
+    {
+      "date": "28.09.2026",
+      "reference": "43",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-13.81"
+    },
+    {
+      "date": "28.09.2026",
+      "reference": "44",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-403.01"
+    },
+    {
+      "date": "29.09.2026",
+      "reference": "45",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-23.46"
+    },
+    {
+      "date": "29.09.2026",
+      "reference": "46",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-184.32"
+    },
+    {
+      "date": "30.09.2026",
+      "reference": "47",
+      "beneficiary_lines": [
+        "Copper Kettle Cafe"
+      ],
+      "details_lines": [
+        "Card payment · Cafe"
+      ],
+      "amount": "-35.73"
+    },
+    {
+      "date": "30.09.2026",
+      "reference": "48",
+      "beneficiary_lines": [
+        "Moonberry Grocers"
+      ],
+      "details_lines": [
+        "Card payment · Groceries"
+      ],
+      "amount": "-78.58"
+    }
+  ]
+}

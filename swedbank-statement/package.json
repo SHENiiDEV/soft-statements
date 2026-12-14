@@ -1,0 +1,24 @@
+{
+  "name": "swedbank-statement-generator",
+  "version": "1.0.0",
+  "description": "Pixel-perfect Swedbank PDF statement generator using Node.js, Handlebars, and wkhtmltopdf",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "generate": "node src/index.js data.json output/statement.pdf",
+    "generate:dynamic": "node src/index.js --config statement-config.json"
+  },
+  "keywords": [
+    "swedbank",
+    "statement",
+    "pdf",
+    "wkhtmltopdf",
+    "handlebars"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "handlebars": "4.7.10",
+    "wkhtmltopdf": "^0.4.0"
+  }
+}

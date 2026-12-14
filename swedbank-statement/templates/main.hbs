@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{title}}</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      color: #000000;
+      background: #ffffff;
+      width: 100%;
+    }
+    .statement-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      page-break-inside: auto;
+    }
+    thead {
+      display: table-header-group;
+    }
+    thead tr {
+      page-break-inside: avoid;
+      background-color: #202020;
+    }
+    thead th {
+      background-color: #202020;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      font-weight: bold;
+      padding: 3.5pt 2pt;
+      border: 0.9pt solid #949494;
+      vertical-align: middle;
+      text-align: center !important;
+    }
+    tbody tr {
+      page-break-inside: avoid;
+      page-break-after: auto;
+    }
+    tbody td {
+      border: 0.9pt solid #949494;
+      padding: 2.0pt 3.2pt 2.0pt 3.2pt;
+      vertical-align: top !important;
+      font-family: Arial, sans-serif !important;
+      font-size: 8pt !important;
+      line-height: 10.5pt;
+      word-wrap: break-word;
+    }
+    .summary-block, .summary-block tr {
+      page-break-inside: avoid !important;
+    }
+
+    /* Specific column widths (Total = 180mm) */
+    .col-num {
+      width: 8mm;
+      text-align: center;
+      vertical-align: top !important;
+    }
+    .col-date {
+      width: 20mm;
+      text-align: center;
+      vertical-align: top !important;
+    }
+    .col-party {
+      width: 44mm;
+      text-align: left;
+      vertical-align: top !important;
+    }
+    .col-details {
+      width: 60mm;
+      text-align: left;
+      vertical-align: top !important;
+    }
+    .col-amount {
+      width: 22mm;
+      text-align: right;
+      vertical-align: top !important;
+    }
+    .col-balance {
+      width: 26mm;
+      text-align: right;
+      vertical-align: top !important;
+    }
+
+    /* Force all thead th headers to be centered horizontally */
+    thead th.col-num,
+    thead th.col-date,
+    thead th.col-party,
+    thead th.col-details,
+    thead th.col-amount,
+    thead th.col-balance {
+      text-align: center !important;
+    }
+
+    /* Amount Colors */
+    .amount-negative {
+      color: #c9302c;
+      font-family: Arial, sans-serif;
+    }
+    .amount-positive {
+      color: #257e35;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Summary Rows matching Swedbank reference */
+    .summary-balance-row td,
+    .summary-balance-cell {
+      background-color: #c0c0c0;
+      border-top: 0.9pt solid #949494;
+      border-bottom: 0.9pt solid #949494;
+      border-left: 0.9pt solid #949494;
+      border-right: 0.9pt solid #949494;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      padding: 2.0pt 4.0pt;
+      font-size: 8pt;
+      line-height: 9.7pt;
+      vertical-align: middle;
+      color: #000000;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .summary-turnover-row td,
+    .summary-turnover-cell {
+      background-color: #f5f5f5;
+      border-top: 0.9pt solid #949494;
+      border-bottom: 0.9pt solid #949494;
+      border-left: 0.9pt solid #949494;
+      border-right: 0.9pt solid #949494;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      padding: 2.0pt 4.0pt;
+      font-size: 8pt;
+      line-height: 9.7pt;
+      vertical-align: middle;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .debit-turnover {
+      color: #cd2505 !important;
+    }
+    .credit-turnover {
+      color: #0e8d0f !important;
+    }
+  </style>
+</head>
+<body>
+  <table class="statement-table">
+    <thead>
+      <tr>
+        <th class="col-num"></th>
+        <th class="col-date">{{labels.tableHeaderDate}}</th>
+        <th class="col-party">{{labels.tableHeaderParty}}</th>
+        <th class="col-details">{{labels.tableHeaderDetails}}</th>
+        <th class="col-amount">{{labels.tableHeaderAmount}}</th>
+        <th class="col-balance">{{labels.tableHeaderBalance}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#if summary.openingBalanceFormatted}}
+      <tr class="summary-balance-row">
+        <td colspan="6" class="summary-balance-cell">EUR {{labels.openingBalance}} {{summary.openingBalanceDate}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{summary.openingBalanceFormatted}}</td>
+      </tr>
+      {{/if}}
+      {{#each transactions}}
+      <tr>
+        <td class="col-num">{{this.index}}</td>
+        <td class="col-date">{{this.date}}</td>
+        <td class="col-party">{{{this.party}}}</td>
+        <td class="col-details">{{{this.details}}}</td>
+        <td class="col-amount {{this.amountClass}}">{{this.amount}}</td>
+        <td class="col-balance">{{this.balance}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+    <tbody class="summary-block" style="page-break-inside: avoid;">
+      <!-- Closing Balance Row -->
+      <tr class="summary-balance-row">
+        <td colspan="6" class="summary-balance-cell">EUR {{labels.closingBalance}} {{summary.closingBalanceDate}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{summary.closingBalance}}</td>
+      </tr>
+
+      {{#if summary.debitTurnover}}
+      <!-- Debit Turnover Row -->
+      <tr class="summary-turnover-row">
+        <td colspan="6" class="summary-turnover-cell debit-turnover">{{labels.debitTurnover}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{summary.debitTurnover}}</td>
+      </tr>
+      {{/if}}
+
+      {{#if summary.creditTurnover}}
+      <!-- Credit Turnover Row -->
+      <tr class="summary-turnover-row">
+        <td colspan="6" class="summary-turnover-cell credit-turnover">{{labels.creditTurnover}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{summary.creditTurnover}}</td>
+      </tr>
+      {{/if}}
+
+      {{#if summary.guaranteeFundNote}}
+      <!-- Guarantee Note Row -->
+      <tr class="guarantee-row">
+        <td colspan="6" style="border: none !important; padding-top: 4mm !important; padding-left: 0 !important; padding-right: 0 !important; background: transparent !important; font-family: Arial, sans-serif; font-size: 8pt; line-height: 10.5pt; color: #000000;">
+          {{summary.guaranteeFundNote}}
+        </td>
+      </tr>
+      {{/if}}
+    </tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Генератор тестовых выписок</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="brand">Statement Studio</span>
+    <span class="brand-sub">банковские шаблоны · тестовые выписки</span>
+  </div>
+  <div class="topbar-right">
+    <span id="ai-badge" class="badge {{ 'badge-on' if ai_status.enabled else 'badge-off' }}"
+          title="{{ 'Операции придумывает OpenAI' if ai_status.enabled else 'OPENAI_API_KEY не задан: работает локальный генератор' }}">
+      <span class="dot"></span>
+      {% if ai_status.enabled %}OpenAI подключён · {{ ai_status.model }}{% else %}Локальный fallback-генератор{% endif %}
+    </span>
+    <form method="post" action="/logout"><button class="link">Выйти</button></form>
+  </div>
+</header>
+
+<main class="layout">
+  <form id="form" class="card form" autocomplete="off">
+    <section class="block">
+      <h1>1. Банк и шаблон</h1>
+      <div id="banks" class="banks" role="radiogroup" aria-label="Выбор банка">
+        {% for b in banks %}
+        <label class="bank" style="--p:{{ b.palette.primary }};--a:{{ b.palette.accent }};--bg:{{ b.palette.header_bg }}">
+          <input type="radio" name="bank_id" value="{{ b.id }}" {{ 'checked' if loop.first else '' }}>
+          <span class="bank-card">
+            <span class="swatch"><i></i><i></i><i></i></span>
+            <span class="bank-name">{{ b.name }}</span>
+            <span class="bank-tag">{{ b.tagline }}</span>
+            <span class="bank-style">{{ b.layout_style }}</span>
+          </span>
+        </label>
+        {% endfor %}
+      </div>
+      <p id="bank-desc" class="muted small"></p>
+      <div id="native-samples" hidden>
+        <label>Тестовые примеры банка<select id="sample-select"><option value="">Выберите пример</option></select></label>
+        <p class="muted small">JSON можно изменить и собрать заново; PDF открывается как готовый пример.</p>
+        <details id="sample-editor" hidden>
+          <summary>Данные тестового примера (JSON)</summary>
+          <textarea id="sample-json" rows="16" spellcheck="false" aria-label="Данные тестового примера"></textarea>
+          <button type="button" id="sample-generate">Собрать PDF из примера</button>
+        </details>
+      </div>
+    </section>
+
+    <section class="block">
+      <h1>2. Владелец и счёт</h1>
+      <label>ФИО владельца<input name="account_holder" value="Anna Example" maxlength="80" required></label>
+      <label>Адрес владельца<input name="holder_address" value="1 Example Street, Test City" maxlength="200" required></label>
+      <label>Номер счёта / IBAN
+        <span class="with-button">
+          <input name="iban" placeholder="Пусто — сгенерируется автоматически" maxlength="40" spellcheck="false">
+          <button type="button" id="gen-iban" class="secondary">Сгенерировать демо-IBAN</button>
+        </span>
+      </label>
+      <div class="pair">
+        <label>Страна<select name="country">
+          {% for code, c in countries.items() %}<option value="{{ code }}">{{ c.name }} ({{ code }})</option>{% endfor %}
+        </select></label>
+        <label>Валюта<select name="currency">
+          {% for code, c in currencies.items() %}<option value="{{ code }}">{{ code }} · {{ c.name }}</option>{% endfor %}
+        </select></label>
+      </div>
+      <div class="pair">
+        <label>Период: дата с<input type="date" name="date_from" required></label>
+        <label>Период: дата по<input type="date" name="date_to" required></label>
+      </div>
+      <label>Начальный баланс<input type="number" name="opening_balance" value="1500" min="-1000000" max="1000000" step="0.01" required></label>
+    </section>
+
+    <section class="block">
+      <h1>3. Регулярные поступления <span class="opt">необязательно</span></h1>
+      <div class="pair">
+        <label>Зарплата / входящий перевод<input type="number" name="salary_amount" value="2400" min="0" max="1000000" step="0.01"></label>
+        <label>День месяца<input type="number" name="salary_day" value="5" min="1" max="31"></label>
+      </div>
+      <label>Отправитель / назначение<input name="salary_sender" placeholder="Пусто — вымышленный работодатель страны" maxlength="80"></label>
+    </section>
+
+    <section class="block">
+      <h1>4. Сценарий транзакций <span class="opt">свободное описание</span></h1>
+      <div class="presets">
+        {% for p in presets %}<button type="button" class="chip" data-text="{{ p.text }}">{{ p.title }}</button>{% endfor %}
+      </div>
+      <label class="sr-only" for="scenario">Сценарий транзакций</label>
+      <textarea id="scenario" name="scenario" rows="5" maxlength="4000"
+        placeholder="Например: клиент катается на такси и ходит в ресторан по средам с 16:00 до 18:00, покупает кофе по утрам по будням, раз в месяц получает зарплату…">{{ presets[0].text }}</textarea>
+      <label class="check"><input type="checkbox" name="use_ai" checked {{ '' if ai_status.enabled else 'disabled' }}>
+        <span>Придумать операции через OpenAI
+          <small>{% if ai_status.enabled %}Модель {{ ai_status.model }}. Суммы, остатки и итоги всё равно пересчитываются на сервере через Decimal.{% else %}Чтобы включить, добавьте OPENAI_API_KEY в .env. Сейчас сценарий разбирает локальный генератор (дни недели, интервалы времени, частота).{% endif %}</small></span>
+      </label>
+    </section>
+
+    <p id="error" class="error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" id="preview-btn" class="secondary">Предпросмотр операций</button>
+      <button type="submit" id="download-btn">Скачать PDF</button>
+    </div>
+  </form>
+
+  <section id="result" class="card result" aria-live="polite">
+    <div id="empty" class="empty">
+      <div id="template-preview" class="template-preview"></div>
+      <p class="muted">Выберите банк, заполните поля и нажмите «Предпросмотр операций» или сразу «Скачать PDF».</p>
+    </div>
+    <div id="native-result" hidden>
+      <h2>Тестовый пример · исходная вёрстка</h2>
+      <div class="result-actions"><button type="button" id="edit-native" class="secondary">Редактировать данные</button>
+      <a id="native-json-download" class="button secondary-link" download hidden>Скачать JSON</a>
+      <a id="native-download" class="button" download>Скачать PDF</a></div>
+      <div class="pdf-navigation">
+        <button type="button" id="page-prev" class="secondary">←</button>
+        <span id="page-counter"></span>
+        <button type="button" id="page-next" class="secondary">→</button>
+      </div>
+      <img id="native-frame" alt="Страница тестовой выписки" style="display:block;width:100%;height:auto;border:1px solid #dde3ea">
+    </div>
+    <div id="preview" hidden>
+      <div class="top">
+        <div>
+          <h2 id="title"></h2>
+          <p id="sub" class="muted"></p>
+        </div>
+        <div class="top-right">
+          <span id="source" class="badge"></span>
+          <button type="button" id="edit-generated" class="secondary">Редактировать документ</button>
+          <a id="json-download" class="button secondary-link" download>Скачать JSON</a>
+          <a id="download" class="button">Скачать PDF</a>
+        </div>
+      </div>
+      <ul id="warnings" class="warnings" hidden></ul>
+      <dl id="summary"></dl>
+      <div class="scroll"><table>
+        <thead><tr><th>Дата</th><th>Время</th><th>Продавец / описание</th><th>Категория</th><th class="num">Сумма</th><th class="num">Остаток</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+  </section>
+</main>
+
+<section id="document-editor" class="document-editor" hidden aria-label="Редактор данных">
+  <div class="editor-toolbar">
+    <div><p class="editor-eyebrow" id="editor-bank"></p><h1>Редактор данных</h1></div>
+    <div class="editor-toolbar-actions">
+      <span id="editor-status" role="status">Все изменения применены</span>
+      <button type="button" id="editor-undo" class="secondary" disabled>Отменить сохранение</button>
+      <a id="editor-json-download" class="button secondary-link" download>Скачать JSON</a>
+      <a id="editor-download" class="button" download>Скачать PDF</a>
+      <button type="button" id="editor-close" class="secondary">Закрыть</button>
+    </div>
+  </div>
+  <div class="editor-workspace">
+    <div class="editor-paper-area">
+      <div class="editor-page-nav">
+        <button type="button" id="editor-prev" class="secondary" aria-label="Предыдущая страница">←</button>
+        <span id="editor-page-counter"></span>
+        <button type="button" id="editor-next" class="secondary" aria-label="Следующая страница">→</button>
+
+      </div>
+      <div id="editor-paper" class="editor-paper">
+        <img id="editor-page-image" alt="Редактируемая страница документа">
+
+      </div>
+    </div>
+    <aside class="editor-inspector">
+      <div class="inspector-heading">
+        <h2>Данные выписки</h2>
+        <p>Измените реквизиты или операции. PDF и баланс обновятся после сохранения.</p>
+        <div class="data-tabs" role="tablist" aria-label="Раздел редактора">
+          <button type="button" role="tab" data-panel="details" aria-selected="true">Реквизиты</button>
+          <button type="button" role="tab" data-panel="transactions" aria-selected="false">Операции</button>
+          <button type="button" role="tab" data-panel="json" aria-selected="false">JSON</button>
+        </div>
+      </div>
+      <div id="editor-summary" class="editor-totals"></div>
+      <div id="editor-lines" class="editor-lines"></div>
+      <div id="editor-transactions" class="editor-lines" hidden></div>
+      <textarea id="editor-raw-json" class="editor-json" rows="20" aria-label="Исходный JSON выписки" spellcheck="false" hidden></textarea>
+      <p class="editor-note">При сохранении суммы, приход, расход и остатки пересчитываются через Decimal. Документ заново собирается исходным движком банка с его шрифтами.</p>
+      <p id="editor-error" class="error" role="alert" hidden></p>
+      <div class="editor-save-actions">
+        <button type="button" id="editor-apply" disabled>Применить изменения</button>
+        <button type="button" id="editor-reset" class="secondary" disabled>Отменить правки</button>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const BANKS = {{ banks|tojson }};
+  const COUNTRIES = {{ countries|tojson }};
+  const AI_STATUS = {{ ai_status|tojson }};
+</script>
+<script src="/static/app.js"></script>
+<script src="/static/editor.js"></script>
+</body>
+</html>

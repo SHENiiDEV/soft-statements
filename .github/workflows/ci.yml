@@ -1,0 +1,14 @@
+name: Validate deployable image
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Linux runtime including patched Qt
+        run: docker build -t soft-statements:test .
+      - name: Test generators, JSON recalculation, fonts, editor, auth and storage
+        run: docker run --rm -e APP_ENV=development -e STATEMENTS_DB=/tmp/test.sqlite3 soft-statements:test python -m pytest demo-bank -q -o cache_dir=/tmp/pytest-cache

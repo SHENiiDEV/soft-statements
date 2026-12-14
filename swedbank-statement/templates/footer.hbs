@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      line-height: 10.5pt;
+      color: #000000;
+      width: 100%;
+      background: transparent;
+      padding-bottom: 2.5mm;
+    }
+    .footer-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+    .col-doc {
+      width: 42%;
+      vertical-align: top;
+      text-align: left;
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      line-height: 10.5pt;
+    }
+    .col-page {
+      width: 16%;
+      vertical-align: top;
+      text-align: center;
+      white-space: nowrap;
+      font-family: Arial, sans-serif;
+      font-size: 8pt;
+      line-height: 10.5pt;
+    }
+    .col-empty {
+      width: 42%;
+      vertical-align: top;
+    }
+  </style>
+  <script>
+    function subst() {
+      var vars = {};
+      var query_strings_from_url = document.location.search.substring(1).split("&");
+      for (var query_string in query_strings_from_url) {
+        if (query_strings_from_url.hasOwnProperty(query_string)) {
+          var temp_var = query_strings_from_url[query_string].split("=", 2);
+          vars[temp_var[0]] = decodeURI(temp_var[1]);
+        }
+      }
+      var css_selector_classes = ["page", "frompage", "topage", "webpage", "section", "subsection", "date", "isodate", "time", "title", "doctitle", "sitepage", "sitepages"];
+      for (var css_class in css_selector_classes) {
+        if (css_selector_classes.hasOwnProperty(css_class)) {
+          var element = document.getElementsByClassName(css_selector_classes[css_class]);
+          for (var j = 0; j < element.length; ++j) {
+            element[j].textContent = vars[css_selector_classes[css_class]];
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body onload="subst()">
+  <table class="footer-table">
+    <tr>
+      <td class="col-doc">
+        <div>{{labels.footerDocLine1}}</div>
+        <div>{{labels.footerDocLine2}} {{meta.generatedAt}}</div>
+      </td>
+      <td class="col-page">
+        {{labels.pageLabel}} <span class="page"></span>/<span class="topage"></span>
+      </td>
+      <td class="col-empty"></td>
+    </tr>
+  </table>
+</body>
+</html>

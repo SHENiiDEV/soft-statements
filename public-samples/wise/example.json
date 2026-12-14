@@ -1,0 +1,374 @@
+{
+  "metadata": {
+    "currency": "GBP",
+    "period_start": "01 September 2026",
+    "period_end": "30 September 2026",
+    "generated_on": "30 September 2026",
+    "current_balance": "272.07",
+    "account_holder": {
+      "name": "Test Example",
+      "address_lines": [
+        "1 Example Street, Test City"
+      ]
+    },
+    "account_details": {
+      "currency": "GBP",
+      "iban": "GB04DEMO35860025433139",
+      "account_number": "25433139",
+      "sort_code": "00-00-00",
+      "swift_bic": "DEMOZZXX"
+    }
+  },
+  "transactions": [
+    {
+      "date": "01 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "3.54",
+      "balance": "96.46"
+    },
+    {
+      "date": "01 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "45.14",
+      "balance": "51.32"
+    },
+    {
+      "date": "02 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "6.02",
+      "balance": "45.30"
+    },
+    {
+      "date": "02 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "7.74",
+      "balance": "37.56"
+    },
+    {
+      "date": "03 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "2.59",
+      "balance": "34.97"
+    },
+    {
+      "date": "03 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "68.31",
+      "balance": "-33.34"
+    },
+    {
+      "date": "04 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "3.95",
+      "balance": "-37.29"
+    },
+    {
+      "date": "04 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "15.93",
+      "balance": "-53.22"
+    },
+    {
+      "date": "05 September 2026",
+      "description": "Example Software Ltd",
+      "incoming": "1500.50",
+      "outgoing": null,
+      "balance": "1447.28"
+    },
+    {
+      "date": "06 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "19.75",
+      "balance": "1427.53"
+    },
+    {
+      "date": "07 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "3.47",
+      "balance": "1424.06"
+    },
+    {
+      "date": "07 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "65.95",
+      "balance": "1358.11"
+    },
+    {
+      "date": "08 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "4.86",
+      "balance": "1353.25"
+    },
+    {
+      "date": "08 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "69.21",
+      "balance": "1284.04"
+    },
+    {
+      "date": "09 September 2026",
+      "description": "Brightspark Energy",
+      "incoming": null,
+      "outgoing": "96.23",
+      "balance": "1187.81"
+    },
+    {
+      "date": "09 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "2.52",
+      "balance": "1185.29"
+    },
+    {
+      "date": "09 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "15.51",
+      "balance": "1169.78"
+    },
+    {
+      "date": "10 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "5.28",
+      "balance": "1164.50"
+    },
+    {
+      "date": "11 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "3.10",
+      "balance": "1161.40"
+    },
+    {
+      "date": "11 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "56.68",
+      "balance": "1104.72"
+    },
+    {
+      "date": "12 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "37.43",
+      "balance": "1067.29"
+    },
+    {
+      "date": "13 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "70.58",
+      "balance": "996.71"
+    },
+    {
+      "date": "14 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "5.50",
+      "balance": "991.21"
+    },
+    {
+      "date": "14 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "33.35",
+      "balance": "957.86"
+    },
+    {
+      "date": "15 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "2.52",
+      "balance": "955.34"
+    },
+    {
+      "date": "15 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "15.96",
+      "balance": "939.38"
+    },
+    {
+      "date": "16 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "4.06",
+      "balance": "935.32"
+    },
+    {
+      "date": "16 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "26.41",
+      "balance": "908.91"
+    },
+    {
+      "date": "17 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "5.37",
+      "balance": "903.54"
+    },
+    {
+      "date": "17 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "53.27",
+      "balance": "850.27"
+    },
+    {
+      "date": "18 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "4.01",
+      "balance": "846.26"
+    },
+    {
+      "date": "18 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "66.75",
+      "balance": "779.51"
+    },
+    {
+      "date": "19 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "69.10",
+      "balance": "710.41"
+    },
+    {
+      "date": "21 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "5.55",
+      "balance": "704.86"
+    },
+    {
+      "date": "21 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "60.84",
+      "balance": "644.02"
+    },
+    {
+      "date": "22 September 2026",
+      "description": "Cloudhop Mobile",
+      "incoming": null,
+      "outgoing": "11.26",
+      "balance": "632.76"
+    },
+    {
+      "date": "22 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "5.61",
+      "balance": "627.15"
+    },
+    {
+      "date": "22 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "20.32",
+      "balance": "606.83"
+    },
+    {
+      "date": "23 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "5.37",
+      "balance": "601.46"
+    },
+    {
+      "date": "23 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "56.49",
+      "balance": "544.97"
+    },
+    {
+      "date": "24 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "5.85",
+      "balance": "539.12"
+    },
+    {
+      "date": "25 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "50.97",
+      "balance": "488.15"
+    },
+    {
+      "date": "26 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "39.48",
+      "balance": "448.67"
+    },
+    {
+      "date": "27 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "49.19",
+      "balance": "399.48"
+    },
+    {
+      "date": "28 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "4.48",
+      "balance": "395.00"
+    },
+    {
+      "date": "28 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "27.10",
+      "balance": "367.90"
+    },
+    {
+      "date": "29 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "5.39",
+      "balance": "362.51"
+    },
+    {
+      "date": "29 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "34.49",
+      "balance": "328.02"
+    },
+    {
+      "date": "30 September 2026",
+      "description": "Copper Kettle Cafe",
+      "incoming": null,
+      "outgoing": "3.78",
+      "balance": "324.24"
+    },
+    {
+      "date": "30 September 2026",
+      "description": "Moonberry Grocers",
+      "incoming": null,
+      "outgoing": "52.17",
+      "balance": "272.07"
+    }
+  ]
+}

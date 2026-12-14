@@ -1,0 +1,133 @@
+"""Constants and design specifications for Wise statement generation."""
+
+from decimal import Decimal
+
+# Page Dimensions (A4 in points: 1 pt = 1/72 inch)
+PAGE_WIDTH = 595.275
+PAGE_HEIGHT = 841.875
+
+# Margins
+LEFT_MARGIN = 42.0
+RIGHT_MARGIN = 553.275
+CONTENT_WIDTH = RIGHT_MARGIN - LEFT_MARGIN  # 511.275
+
+# Table Column Right Alignment Edges (in points)
+RIGHT_INCOMING = 450.975
+RIGHT_OUTGOING = 502.125
+RIGHT_BALANCE = 553.275
+RIGHT_PAGE_NUM = 559.275
+FOOTER_REF_X = 36.00
+
+# Color Palette (RGB tuples 0.0 - 1.0)
+COLOR_BLACK = (0.0, 0.0, 0.0)                                    # Primary text (#000000)
+COLOR_SUBDUED = (0.27059, 0.27843, 0.27059)                     # Secondary / metadata text (#454745)
+COLOR_HEADER_TH = (0.38824, 0.38824, 0.38824)                   # Table headers (#636363)
+COLOR_DIVIDER_PRIMARY = (0.88627, 0.88627, 0.88627)             # Account box top/bottom lines (#E2E2E2)
+COLOR_DIVIDER_SECONDARY = (0.84706, 0.84706, 0.84706)           # Transaction row dividers & subline bars (#D8D8D8)
+COLOR_DIVIDER_DARK = (0.54902, 0.54902, 0.54902)                # Line below balance bar (#8C8C8C)
+COLOR_LOGO_GREEN = (0.0863, 0.2000, 0.0)                         # Wise brand dark green (#163300)
+
+# Typography & Font settings
+FONT_FAMILY = "Inter-Regular"
+FONT_BOLD_BORDER_WIDTH = 0.04  # Faux bold stroke ratio (border_width * fontsize)
+
+FONT_SIZE_TITLE = 18.0
+FONT_SIZE_PERIOD = 9.75
+FONT_SIZE_BALANCE_BAR = 11.25
+FONT_SIZE_ADDR_NAME = 9.0
+FONT_SIZE_ADDR_BODY = 8.25
+FONT_SIZE_GEN_DATE = 9.0
+FONT_SIZE_BOX_LABEL = 9.0
+FONT_SIZE_BOX_VALUE = 7.20
+FONT_SIZE_TH = 7.50
+FONT_SIZE_TX_DESC = 8.25
+FONT_SIZE_TX_SUB = 7.50
+FONT_SIZE_TX_AMT = 7.50
+FONT_SIZE_DISCLAIMER = 7.50
+FONT_SIZE_FOOTER_REF = 4.50
+FONT_SIZE_FOOTER_PAGE = 6.75
+
+# Coordinates - Page 1 Header
+P1_LOGO_X = 42.0
+P1_LOGO_Y = 42.0
+
+P1_COMPANY_NAME_Y = 79.65
+P1_COMPANY_ADDR_Y0 = 94.39
+P1_COMPANY_ADDR_LINE_GAP = 12.0
+
+P1_TITLE_Y = 177.67
+P1_PERIOD_Y = 203.47
+P1_GENERATED_ON_Y = 224.55
+
+# Account Details Box
+P1_BOX_TOP_Y = 240.6375
+P1_BOX_BOTTOM_Y = 339.6375
+P1_BOX_HEIGHT = 99.0
+P1_BOX_LINE_THICKNESS = 0.75
+
+P1_COL1_X = 44.25
+P1_COL2_X = 173.25
+P1_COL3_X = 362.51
+
+P1_BOX_LABEL1_Y = 259.42
+P1_BOX_LABEL1_HOLDER_Y = 258.67
+P1_BOX_VALUE1_Y = 275.48
+P1_BOX_HOLDER_VAL_Y0 = 275.14
+P1_BOX_HOLDER_LINE_GAP = 13.20
+
+P1_BOX_LABEL2_Y = 294.38
+P1_BOX_VALUE2_Y = 310.42
+
+# Balance Bar
+P1_BALANCE_BAR_LABEL_X = 44.25
+P1_BALANCE_BAR_Y = 364.61
+P1_BALANCE_BAR_LINE_Y = 374.2875
+P1_BALANCE_BAR_LINE_THICKNESS = 0.75
+
+# Table Headers (Page 1)
+TH_Y = 389.89
+TH_X_DESC = 42.75
+TH_X_INCOMING = 417.94
+TH_X_OUTGOING = 468.79
+TH_X_BALANCE = 524.44
+
+# Transaction Table Row Metrics
+# Page 1 first row
+P1_ROW1_DESC_Y = 413.44
+P1_ROW1_SUB_Y = 426.64
+P1_ROW1_AMT_Y = 415.54
+P1_ROW1_LINE_Y = 435.0375
+
+# Continuation pages (Page 2..N) first row
+PN_ROW1_DESC_Y = 50.92
+PN_ROW1_SUB_Y = 64.12
+PN_ROW1_AMT_Y = 52.50
+PN_ROW1_LINE_Y = 72.525
+
+# Row steps & gaps
+ROW_HEIGHT_1LINE = 36.75
+ROW_HEIGHT_2LINE = 47.25
+ROW_DESC_LINE2_OFFSET = 10.50
+ROW_SUB_OFFSET_1LINE = 13.20
+ROW_SUB_OFFSET_2LINE = 23.70
+ROW_AMT_OFFSET = 2.10
+ROW_LINE_OFFSET_FROM_SUB = 8.40
+ROW_DIVIDER_THICKNESS = 0.75
+
+# Subline Dividers
+SUBLINE_BAR_WIDTH = 0.75
+SUBLINE_BAR_HEIGHT = 10.50
+SUBLINE_BAR_TOP_OFFSET = 8.10
+SUBLINE_BAR_GAP = 2.25
+
+# Description Column Wrapping
+DESC_MAX_WIDTH = 345.0
+
+# Pagination Capacities
+PAGE_MAX_CONTENT_Y = 805.0
+MAX_TX_PAGE_1 = 11
+MAX_TX_PAGE_N = 20
+
+# Footer
+FOOTER_REF_Y = 825.71
+FOOTER_PAGE_Y = 826.61

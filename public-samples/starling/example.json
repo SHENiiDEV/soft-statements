@@ -1,0 +1,420 @@
+{
+  "start_date": "01/09/2026",
+  "end_date": "30/09/2026",
+  "customer_address": {
+    "recipient_name": "Test Example",
+    "lines": [
+      "1 Example Street, Test City"
+    ]
+  },
+  "account_details": {
+    "account_name": "Test Example",
+    "account_number": "59902592",
+    "sort_code": "00-00-00",
+    "iban": "GB50DEMO41269459902592",
+    "bic": "DEMOZZXX"
+  },
+  "opening_balance": "100.00",
+  "transactions": [
+    {
+      "date": "01/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "3.54",
+      "balance": "96.46",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "01/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "45.14",
+      "balance": "51.32",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "02/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "6.02",
+      "balance": "45.30",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "02/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "7.74",
+      "balance": "37.56",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "03/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "2.59",
+      "balance": "34.97",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "03/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "68.31",
+      "balance": "-33.34",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "04/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "3.95",
+      "balance": "-37.29",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "04/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "15.93",
+      "balance": "-53.22",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "05/09/2026",
+      "description": "Example Software Ltd",
+      "amount_in": "1500.50",
+      "amount_out": null,
+      "balance": "1447.28",
+      "type": "FASTER PAYMENT"
+    },
+    {
+      "date": "06/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "19.75",
+      "balance": "1427.53",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "07/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "3.47",
+      "balance": "1424.06",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "07/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "65.95",
+      "balance": "1358.11",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "08/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "4.86",
+      "balance": "1353.25",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "08/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "69.21",
+      "balance": "1284.04",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "09/09/2026",
+      "description": "Brightspark Energy",
+      "amount_in": null,
+      "amount_out": "96.23",
+      "balance": "1187.81",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "09/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "2.52",
+      "balance": "1185.29",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "09/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "15.51",
+      "balance": "1169.78",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "10/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "5.28",
+      "balance": "1164.50",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "11/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "3.10",
+      "balance": "1161.40",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "11/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "56.68",
+      "balance": "1104.72",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "12/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "37.43",
+      "balance": "1067.29",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "13/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "70.58",
+      "balance": "996.71",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "14/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "5.50",
+      "balance": "991.21",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "14/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "33.35",
+      "balance": "957.86",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "15/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "2.52",
+      "balance": "955.34",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "15/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "15.96",
+      "balance": "939.38",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "16/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "4.06",
+      "balance": "935.32",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "16/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "26.41",
+      "balance": "908.91",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "17/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "5.37",
+      "balance": "903.54",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "17/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "53.27",
+      "balance": "850.27",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "18/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "4.01",
+      "balance": "846.26",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "18/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "66.75",
+      "balance": "779.51",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "19/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "69.10",
+      "balance": "710.41",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "21/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "5.55",
+      "balance": "704.86",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "21/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "60.84",
+      "balance": "644.02",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "22/09/2026",
+      "description": "Cloudhop Mobile",
+      "amount_in": null,
+      "amount_out": "11.26",
+      "balance": "632.76",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "22/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "5.61",
+      "balance": "627.15",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "22/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "20.32",
+      "balance": "606.83",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "23/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "5.37",
+      "balance": "601.46",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "23/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "56.49",
+      "balance": "544.97",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "24/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "5.85",
+      "balance": "539.12",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "25/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "50.97",
+      "balance": "488.15",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "26/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "39.48",
+      "balance": "448.67",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "27/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "49.19",
+      "balance": "399.48",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "28/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "4.48",
+      "balance": "395.00",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "28/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "27.10",
+      "balance": "367.90",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "29/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "5.39",
+      "balance": "362.51",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "29/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "34.49",
+      "balance": "328.02",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "30/09/2026",
+      "description": "Copper Kettle Cafe",
+      "amount_in": null,
+      "amount_out": "3.78",
+      "balance": "324.24",
+      "type": "CARD PAYMENT"
+    },
+    {
+      "date": "30/09/2026",
+      "description": "Moonberry Grocers",
+      "amount_in": null,
+      "amount_out": "52.17",
+      "balance": "272.07",
+      "type": "CARD PAYMENT"
+    }
+  ]
+}
