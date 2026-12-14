@@ -1,0 +1,33 @@
+[Unit]
+Description=Statements Gunicorn application
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=statements
+Group=statements
+WorkingDirectory=/var/www/statements.soft-projects.io/demo-bank
+EnvironmentFile=/var/www/statements.soft-projects.io/.env
+Environment=APP_ENV=production
+Environment=STATEMENTS_DB=/var/lib/statements/statements.sqlite3
+Environment=PRIVATE_SAMPLES_DIR=/var/www/statements.soft-projects.io/private-samples
+Environment=QT_QPA_PLATFORM=offscreen
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PATH=/var/www/statements.soft-projects.io/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/var/www/statements.soft-projects.io/.venv/bin/gunicorn --chdir /var/www/statements.soft-projects.io/demo-bank --config /var/www/statements.soft-projects.io/demo-bank/gunicorn.conf.py --bind 127.0.0.1:5050 app:app
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=200
+StateDirectory=statements
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/statements
+
+[Install]
+WantedBy=multi-user.target

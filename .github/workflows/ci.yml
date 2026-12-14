@@ -1,8 +1,74 @@
-name: Validate deployable image
+name: Validate native and Docker deployments
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native Python, Node and patched Qt runtime
+        run: |
+          sudo sh deploy/install-runtime-ubuntu.sh
+          sudo apt-get install -y nginx openssl
+      - name: Install application at the documented production path
+        run: |
+          sudo install -d -o "$USER" -g "$(id -gn)" /var/www/statements.soft-projects.io
+          git archive HEAD | tar -x -C /var/www/statements.soft-projects.io
+          cd /var/www/statements.soft-projects.io
+          python3 -m venv .venv
+          .venv/bin/pip install -r demo-bank/requirements.txt
+          npm ci --prefix swedbank-statement --omit=dev --ignore-scripts
+          mkdir -p private-samples
+      - name: Test generators and editor on native Ubuntu
+        working-directory: /var/www/statements.soft-projects.io
+        env:
+          APP_ENV: development
+          STATEMENTS_DB: /tmp/statements-test.sqlite3
+        run: .venv/bin/python -m pytest demo-bank -q
+      - name: Start the actual production systemd service
+        working-directory: /var/www/statements.soft-projects.io
+        run: |
+          sudo useradd --system --user-group --home-dir /var/lib/statements --shell /usr/sbin/nologin statements
+          python3 - <<'PY'
+          import pathlib,secrets
+          p=pathlib.Path('.env')
+          p.write_text('DEMO_USER=smoke\nDEMO_PASSWORD=ci-native-smoke-password\nSECRET_KEY='+secrets.token_hex(32)+'\nCOOKIE_SECURE=1\nTRUST_PROXY=1\n')
+          p.chmod(0o600)
+          PY
+          sudo install -m 644 deploy/statements.service /etc/systemd/system/statements.service
+          sudo systemd-analyze verify /etc/systemd/system/statements.service
+          sudo systemctl daemon-reload
+          sudo systemctl enable --now statements
+          for attempt in $(seq 1 30); do
+            if curl --fail http://127.0.0.1:5050/healthz; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:5050/healthz
+          ss -ltn | grep '127.0.0.1:5050'
+      - name: Test native Nginx HTTPS and authenticated session
+        working-directory: /var/www/statements.soft-projects.io
+        run: |
+          sudo install -d /etc/letsencrypt/live/statements.soft-projects.io /etc/nginx/snippets
+          sudo install -d -m 755 /var/lib/letsencrypt/.well-known/acme-challenge
+          printf acme-ok | sudo tee /var/lib/letsencrypt/.well-known/acme-challenge/probe >/dev/null
+          sudo openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=statements.soft-projects.io -addext subjectAltName=DNS:statements.soft-projects.io,IP:127.0.0.1 -keyout /etc/letsencrypt/live/statements.soft-projects.io/privkey.pem -out /etc/letsencrypt/live/statements.soft-projects.io/fullchain.pem
+          sudo install -m 644 deploy/nginx-proxy.conf /etc/nginx/snippets/statements-proxy.conf
+          sudo install -m 644 deploy/nginx.conf /etc/nginx/sites-available/statements.soft-projects.io
+          sudo ln -s /etc/nginx/sites-available/statements.soft-projects.io /etc/nginx/sites-enabled/statements.soft-projects.io
+          sudo nginx -t
+          sudo systemctl restart nginx
+          python3 scripts/probe_nginx.py /etc/letsencrypt/live/statements.soft-projects.io/fullchain.pem ci-native-smoke-password
+      - name: Show native service errors
+        if: failure()
+        run: sudo journalctl -u statements -u nginx --no-pager -n 100
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20

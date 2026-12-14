@@ -10,9 +10,10 @@ Lloyds, NatWest, Revolut, Starling, Swedbank и Wise.
 
 Для сервера с Nginx и каталогом `/var/www/statements.soft-projects.io` используйте
 [отдельную инструкцию](deploy/ubuntu-nginx.md). В комплекте готовы конфиги домена,
-HTTPS, обновления сертификата и `.env`. Приложение остаётся в Docker, Nginx работает на хосте.
+HTTPS, обновления сертификата и `.env`. Приложение работает напрямую в Python venv,
+Gunicorn запускается через systemd. Docker для этого варианта не нужен.
 
-## Запуск на сервере
+## Альтернативный запуск в Docker
 
 Нужен Linux-сервер с Docker Engine и Docker Compose.
 

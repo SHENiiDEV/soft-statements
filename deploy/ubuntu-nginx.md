@@ -1,15 +1,18 @@
-# Ubuntu + Nginx: statements.soft-projects.io
+# Ubuntu + Nginx + systemd (без Docker): statements.soft-projects.io
 
 Рабочий каталог: **`/var/www/statements.soft-projects.io`**.
-Схема: **HTTPS → Nginx на Ubuntu → 127.0.0.1:5050 → Docker / Gunicorn**.
-Caddy из `compose.https.yaml` в этой конфигурации не запускается.
+Схема: **HTTPS → Nginx → 127.0.0.1:5050 → Gunicorn / Python venv**.
+Служба systemd: `statements.service`. Данные: `/var/lib/statements/statements.sqlite3`.
+Docker и Compose для этой установки не нужны. Команды выполняйте через SSH под
+пользователем с sudo; код и зависимости устанавливаются этим пользователем, приложение
+работает от отдельного пользователя `statements`. Проверено в CI на Ubuntu 22.04 и 24.04 (amd64).
 
 ## 1. Подготовка Ubuntu и DNS
 
-Подойдёт Ubuntu 22.04/24.04 LTS или новее с Docker Engine и Docker Compose v2.
-Проверьте `docker version` и `docker compose version`. Установка Docker описана
-в [официальной инструкции для Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
-Все команды Docker ниже выполняются пользователем, имеющим доступ к Docker daemon.
+Используйте **Ubuntu 22.04 или 24.04 LTS**, архитектура **amd64 или arm64**.
+Скрипт установки поддерживает эти версии; arm64-пакет доступен у производителя,
+но нативный CI запускается на amd64. Для небольшой нагрузки ориентируйтесь на
+2 vCPU и 2 ГБ RAM; это начальная оценка, а не результат нагрузочного теста.
 
 Добавьте DNS-запись **A** для `statements.soft-projects.io`, направленную на IPv4 сервера.
 Если есть запись **AAAA**, она должна вести на работающий IPv6 этого же сервера.
@@ -17,7 +20,7 @@ Caddy из `compose.https.yaml` в этой конфигурации не зап
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y git nginx certbot
+sudo apt-get install -y git nginx certbot openssl
 sudo systemctl enable --now nginx
 ```
 
@@ -29,7 +32,7 @@ sudo systemctl enable --now nginx
 sudo install -d -o "$(id -un)" -g "$(id -gn)" /var/www/statements.soft-projects.io
 git clone https://github.com/SHENiiDEV/soft-statements.git /var/www/statements.soft-projects.io
 cd /var/www/statements.soft-projects.io
-cp deploy/nginx.env.example .env
+cp deploy/native.env.example .env
 chmod 600 .env
 nano .env
 ```
@@ -38,7 +41,7 @@ nano .env
 
 ```dotenv
 DEMO_USER=your-login
-DEMO_PASSWORD=your-long-password
+DEMO_PASSWORD="your-long-password"
 SECRET_KEY=your-random-secret-at-least-32-characters
 OPENAI_API_KEY=
 ```
@@ -49,28 +52,63 @@ OPENAI_API_KEY=
 python3 -c 'import secrets; print(secrets.token_hex(32))'
 ```
 
-В образце уже выставлены `COOKIE_SECURE=1`, `TRUST_PROXY=1`, `HOST_PORT=5050`
-и `DOMAIN=statements.soft-projects.io`. Сохраните один и тот же `SECRET_KEY` при
+В образце уже выставлены `COOKIE_SECURE=1`, `TRUST_PROXY=1`, `WEB_WORKERS=2`.
+Для пароля со спецсимволами используйте двойные кавычки; сам файл читает systemd.
+Не выполняйте `source .env`: файл не является shell-скриптом. Сохраните один и тот же `SECRET_KEY` при
 обновлениях: он нужен для действующих сессий. Ключ OpenAI необязателен;
 без него работает локальный генератор. Файл `.env` остаётся только на сервере.
 
-## 3. Приложение
+## 3. Зависимости и запуск приложения
 
 ```bash
 cd /var/www/statements.soft-projects.io
+sudo sh deploy/install-runtime-ubuntu.sh
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/pip install -r demo-bank/requirements.txt
+npm ci --prefix swedbank-statement --omit=dev --ignore-scripts
 mkdir -p private-samples
-docker compose -f compose.yaml -f compose.nginx.yaml up -d --build --wait --wait-timeout 240
-curl --fail http://127.0.0.1:5050/healthz
 ```
 
-Ожидаемый ответ: `{"status":"ok"}`. Контейнер публикует порт только на loopback;
-внешние посетители будут входить через Nginx. У Docker уже включён `restart: unless-stopped`.
-В приложении используются два синхронных процесса Gunicorn и общая SQLite-база в volume.
+Скрипт ставит Python, шрифты, Node.js 22 из NodeSource и официальный пакет
+wkhtmltox **0.12.6.1-3 с patched Qt**. Он добавляет apt-репозиторий NodeSource.
+На Ubuntu 24.04 используется совместимый пакет wkhtmltox для Jammy; эта установка
+и генерация PDF проверяются в CI. Не заменяйте его обычным `apt install wkhtmltopdf`:
+Swedbank использует HTML-колонтитулы из patched Qt.
 
-Если запуск не удался:
+Проверить зависимости:
 
 ```bash
-docker compose -f compose.yaml -f compose.nginx.yaml logs --tail=100 web
+node --version
+wkhtmltopdf --version
+.venv/bin/gunicorn --version
+```
+
+У wkhtmltopdf в версии должно присутствовать **`with patched qt`**.
+
+Создайте системного пользователя один раз:
+
+```bash
+id statements >/dev/null 2>&1 || sudo useradd --system --user-group --home-dir /var/lib/statements --shell /usr/sbin/nologin statements
+sudo install -m 644 deploy/statements.service /etc/systemd/system/statements.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now statements
+sudo systemctl status statements --no-pager
+curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:5050/healthz
+```
+
+Ожидаемый ответ: `{"status":"ok"}`. systemd создаёт `/var/lib/statements` с владельцем
+`statements`, запускает два процесса Gunicorn и перезапускает службу при сбое.
+Приложение слушает только `127.0.0.1:5050`; браузерные сессии предназначены для HTTPS.
+Служба читает код и ресурсы, пишет базу в `/var/lib/statements`, временные PDF — в
+изолированный `/tmp`. Пользователю `statements` нужен доступ чтения к каталогу проекта;
+обычные каталоги 755 и файлы 644 подходят. `.env` может оставаться 600: его читает systemd.
+
+Логи приложения:
+
+```bash
+sudo journalctl -u statements -n 100 --no-pager
+sudo journalctl -u statements -f
 ```
 
 ## 4. Первый HTTP-конфиг для выпуска сертификата
@@ -151,33 +189,75 @@ HTTP challenge остаётся доступен на порту 80 после �
 ```bash
 cd /var/www/statements.soft-projects.io
 git pull --ff-only
-docker compose -f compose.yaml -f compose.nginx.yaml up -d --build --wait --wait-timeout 240
-curl --fail http://127.0.0.1:5050/healthz
+.venv/bin/pip install -r demo-bank/requirements.txt
+npm ci --prefix swedbank-statement --omit=dev --ignore-scripts
+sudo install -m 644 deploy/statements.service /etc/systemd/system/statements.service
+sudo systemctl daemon-reload
+sudo systemctl restart statements
+curl --fail --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:5050/healthz
 ```
 
-Если в обновлении изменены файлы Nginx, повторите команды установки из шага 6.
-После изменения пароля или ключа OpenAI в `.env` выполните:
-
-```bash
-docker compose -f compose.yaml -f compose.nginx.yaml up -d --force-recreate --wait --wait-timeout 240 web
-```
-
-SQLite и сохранённые документы остаются в volume при пересоздании контейнера.
-Команда `docker compose down -v` удаляет этот volume, поэтому для обычных обновлений
-используйте `up -d --build`.
-
-## 9. Резервная копия и приватные примеры
+Обновление зависимостей и перезапуск дают краткую паузу в работе. Если изменены
+файлы Nginx, повторите шаг 6. После смены пароля или ключа OpenAI:
 
 ```bash
 cd /var/www/statements.soft-projects.io
-mkdir -p -m 700 .backups
-docker compose -f compose.yaml -f compose.nginx.yaml exec -T web python -c "import sqlite3; src=sqlite3.connect('/data/statements.sqlite3'); dst=sqlite3.connect('/data/backup.sqlite3'); src.backup(dst); dst.close(); src.close()"
-docker compose -f compose.yaml -f compose.nginx.yaml cp web:/data/backup.sqlite3 ".backups/statements-$(date -u +%Y%m%dT%H%M%SZ).sqlite3"
+nano .env
+sudo systemctl restart statements
 ```
 
+Сохраняйте `SECRET_KEY` между обновлениями. База вне каталога Git и остаётся при
+обновлении кода и перезапуске службы.
+
+## 9. Резервная копия и приватные примеры
+
+Согласованная копия работающей SQLite-базы через backup API:
+
+```bash
+sudo install -d -m 700 /var/backups/statements
+sudo python3 - <<'PYTHON'
+import datetime, sqlite3, os
+path='/var/backups/statements/statements-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'.sqlite3'
+os.umask(0o077)
+src=sqlite3.connect('file:/var/lib/statements/statements.sqlite3?mode=ro', uri=True)
+dst=sqlite3.connect(path)
+src.backup(dst)
+dst.close()
+src.close()
+print(path)
+PYTHON
+```
+
+Храните резервную копию `.env` отдельно с ограниченным доступом и копируйте резервные
+данные с сервера. Для восстановления остановите `statements`, замените SQLite-базу
+резервной копией, удалите оставшиеся файлы `statements.sqlite3-wal` и
+`statements.sqlite3-shm`, назначьте владельца `statements:statements`, режим 600,
+затем запустите службу. Не заменяйте базу во время работы приложения.
+
 Приватные JSON/PDF-примеры переносите отдельно в `private-samples/<bank-id>/`.
-`.env`, `.backups` и личные выписки исключены из Git и Docker-образа.
+Дайте пользователю `statements` права чтения на приватные файлы.
+`.env` и личные выписки исключены из Git.
 Примеры в репозитории синтетические.
 
 Документация: [Nginx proxy](https://nginx.org/en/docs/http/ngx_http_proxy_module.html),
 [Certbot webroot и обновление](https://eff-certbot.readthedocs.io/en/stable/using.html#webroot).
+
+## 10. Диагностика
+
+```bash
+sudo systemctl status statements nginx --no-pager
+sudo journalctl -u statements -n 100 --no-pager
+sudo tail -n 100 /var/log/nginx/statements.soft-projects.io.error.log
+sudo nginx -t
+ss -ltn | grep ':5050'
+```
+
+- **502:** проверьте службу, журнал и ответ `/healthz` на loopback.
+- **Ошибка сертификата:** проверьте DNS, порты 80/443 и `sudo certbot certificates`.
+- **Вход возвращает обратно на логин:** используйте HTTPS, проверьте `.env` и выполните restart.
+- **Swedbank не генерируется:** проверьте `node --version`, `wkhtmltopdf --version` и npm-зависимости.
+- **Permission denied:** проверьте чтение каталога кода и приватных примеров пользователем `statements`.
+
+Если UFW уже включён, разрешите веб-трафик: `sudo ufw allow 'Nginx Full'`.
+Порт 5050 наружу открывать не нужно. Если SSH использует нестандартный порт,
+сохраните его существующее разрешение; не меняйте firewall вслепую.
