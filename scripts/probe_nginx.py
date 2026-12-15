@@ -1,5 +1,5 @@
 """Probe a running HTTPS Nginx/app stack with a trusted test certificate."""
-import http.cookiejar,json,ssl,sys,urllib.request,urllib.error,urllib.parse
+import http.cookiejar,json,os,ssl,sys,urllib.request,urllib.error,urllib.parse
 ctx=ssl.create_default_context(cafile=sys.argv[1])
 jar=http.cookiejar.CookieJar()
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -7,7 +7,8 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 opener=urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx),
     urllib.request.HTTPCookieProcessor(jar),NoRedirect())
 def request(path,secure=True,data=None,json_data=None):
-    url=('https' if secure else 'http')+'://127.0.0.1'+path
+    port=os.environ.get('STATEMENTS_SMOKE_HTTPS_PORT','443') if secure else os.environ.get('STATEMENTS_SMOKE_HTTP_PORT','80')
+    url=('https' if secure else 'http')+'://127.0.0.1:'+port+path
     headers={'Host':'statements.soft-projects.io'}
     if json_data is not None:
         data=json.dumps(json_data).encode()

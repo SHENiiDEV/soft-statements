@@ -62,10 +62,13 @@ jobs:
           sudo openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=statements.soft-projects.io -addext subjectAltName=DNS:statements.soft-projects.io,IP:127.0.0.1 -keyout /etc/letsencrypt/live/statements.soft-projects.io/privkey.pem -out /etc/letsencrypt/live/statements.soft-projects.io/fullchain.pem
           sudo install -m 644 deploy/nginx-proxy.conf /etc/nginx/snippets/statements-proxy.conf
           sudo install -m 644 deploy/nginx.conf /etc/nginx/sites-available/statements.soft-projects.io
+          # Runner images may reserve 443; only this test copy uses alternate ports.
+          sudo sed -i -e 's/listen 80;/listen 8080;/' -e 's/listen \[::\]:80;/listen [::]:8080;/' -e 's/listen 443 ssl;/listen 8443 ssl;/' -e 's/listen \[::\]:443 ssl;/listen [::]:8443 ssl;/' /etc/nginx/sites-available/statements.soft-projects.io
+          sudo rm -f /etc/nginx/sites-enabled/default
           sudo ln -s /etc/nginx/sites-available/statements.soft-projects.io /etc/nginx/sites-enabled/statements.soft-projects.io
           sudo nginx -t
           sudo systemctl restart nginx
-          python3 scripts/probe_nginx.py /etc/letsencrypt/live/statements.soft-projects.io/fullchain.pem ci-native-smoke-password
+          STATEMENTS_SMOKE_HTTP_PORT=8080 STATEMENTS_SMOKE_HTTPS_PORT=8443 python3 scripts/probe_nginx.py /etc/letsencrypt/live/statements.soft-projects.io/fullchain.pem ci-native-smoke-password
       - name: Show native service errors
         if: failure()
         run: sudo journalctl -u statements -u nginx --no-pager -n 100
