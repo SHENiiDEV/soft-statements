@@ -66,3 +66,14 @@ def test_bank_fields_reach_native_data_but_not_ai_prompt():
     assert 'PRIVATE-TEST-ID' not in str(ai.build_messages(f))
     with pytest.raises(FormError,match='IBAN'):
         parse_form(form(country='LV',iban='LT00DEMO0000000000000'))
+
+
+@pytest.mark.parametrize('bank,old_country,rendered_country',[('citadele','EE','LT'),('swedbank','LV','EE')])
+def test_legacy_documents_keep_their_actual_template(bank,old_country,rendered_country):
+    st=compute_statement(parse_form(form(bank_id=bank)),[])
+    st.pop('bank_fields')
+    st['country']=old_country
+    raw=native_data(st)
+    assert raw['country']==rendered_country
+    assert raw['language']==('lt' if bank=='citadele' else 'en')
+    assert (raw['doc_nr'] if bank=='citadele' else raw['customer']['personalCode'])=='SAMPLE'

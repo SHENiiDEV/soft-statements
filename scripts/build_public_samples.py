@@ -37,6 +37,7 @@ def build():
     for bank in NATIVE_BANKS:
         data=dict(bank_id=bank['id'],country=bank['default_country'],currency=bank['default_currency'],
                   account_holder='Test Example',holder_address='1 Example Street, Test City',
+                  personal_code='TEST-CODE-000',
                   iban='',date_from='2026-09-01',date_to='2026-09-30',opening_balance='100',
                   salary_amount='1500.50',salary_day=5,salary_sender='Example Software Ltd',
                   scenario='Coffee on weekday mornings. Groceries twice a week.',use_ai=False,seed=42)

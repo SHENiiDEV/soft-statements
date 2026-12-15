@@ -10,6 +10,11 @@ def native_data(st):
     start, end = st['date_from'], st['date_to']
     name, address = st['account_holder'], st['holder_address'].splitlines()
     fields = st.get('bank_fields', {})
+    legacy = 'bank_fields' not in st
+    # Older common-form documents always used LT Citadele / English EE Swedbank,
+    # even when their unrestricted country dropdown said something else.
+    template_country = ({'citadele':'LT','swedbank':'EE'}.get(bank,st['country'])
+                        if legacy else st['country'])
     account = dict(account_name=name, account_number=fields.get('account_number') or st['iban'][-8:], sort_code=fields.get('sort_code') or '00-00-00',
                    iban=st['iban'], bic=st['bic'])
     opening, closing = st['opening_balance'], st['closing_balance']
@@ -28,9 +33,9 @@ def native_data(st):
                     transactions=[dict(date=d(t['date']), description=t['merchant'], type=t['description'] or 'Payment',
                                        amount=t['amount']) for t in rows])
     if bank == 'citadele':
-        latvian = st['country'] == 'LV'
-        return dict(country=st['country'], language='lv' if latvian else 'lt',
-                    account_holder=name, address=st['holder_address'], doc_nr=fields.get('personal_code',''), iban=st['iban'],
+        latvian = template_country == 'LV'
+        return dict(country=template_country, language='lv' if latvian else 'lt',
+                    account_holder=name, address=st['holder_address'], doc_nr=fields.get('personal_code','SAMPLE' if legacy else ''), iban=st['iban'],
                     account_type=fields.get('account_type') or ('C smart' if latvian else 'Atsiskaitomoji sąskaita'), currency=st['currency'],
                     date_from=d(start,'%d.%m.%Y'), date_to=d(end,'%d.%m.%Y'), opening_balance=opening,
                     transactions=[dict(date=d(t['date'],'%d.%m.%Y'), type='Payment', counterparty=t['merchant'],
@@ -87,10 +92,10 @@ def native_data(st):
                     customer_address=dict(recipient_name=name,lines=address),account_details=account,opening_balance=opening,
                     transactions=[dict(**split(t,'amount_in','amount_out','%d/%m/%Y'),type='FASTER PAYMENT' if Decimal(t['amount'])>0 else 'CARD PAYMENT') for t in rows])
     if bank == 'swedbank':
-        latvian = st['country'] == 'LV'
-        return dict(country=st['country'],language='lv' if latvian else 'en',title='Konta pārskats' if latvian else 'Account statement',currency=st['currency'],
+        latvian = template_country == 'LV'
+        return dict(country=template_country,language='lv' if latvian else 'en',title='Konta pārskats' if latvian else 'Account statement',currency=st['currency'],
                     meta=dict(generatedAt=st['generated_at']),
-                    labels=dict(debitTurnover=('Debeta apgrozījums ' if latvian else 'Debit turnover ')+st['currency'],creditTurnover=('Kredīta apgrozījums ' if latvian else 'Credit turnover ')+st['currency']),customer=dict(name=name,address=st['holder_address'],personalCode=fields.get('personal_code',''),
+                    labels=dict(debitTurnover=('Debeta apgrozījums ' if latvian else 'Debit turnover ')+st['currency'],creditTurnover=('Kredīta apgrozījums ' if latvian else 'Credit turnover ')+st['currency']),customer=dict(name=name,address=st['holder_address'],personalCode=fields.get('personal_code','SAMPLE' if legacy else ''),
                     account=st['iban'],period=f'{d(start,"%d.%m.%Y")} - {d(end,"%d.%m.%Y")}'),
                     bank=dict(name='Swedbank',address='Test sample',registerCode='SAMPLE',swiftBic=st['bic']),
                     summary=dict(openingBalanceDate=d(start,'%d.%m.%Y'),openingBalance=opening,
