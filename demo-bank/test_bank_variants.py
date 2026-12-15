@@ -68,7 +68,7 @@ def test_latvia_test_label_on_every_page():
             assert labels[0]['bbox'][3]<page.rect.height
 
 
-def test_citadele_languages_share_geometry_fonts_and_country_controls_labels():
+def test_citadele_country_selects_latvian_portrait_or_original_lithuanian_layout():
     from copy import deepcopy
     import pymupdf
     st=compute_statement(parse_form(form(country='LV')), [dict(date='2026-09-01',time='12:00',merchant='Test Example',amount=Decimal('-12.50'))])
@@ -77,12 +77,26 @@ def test_citadele_languages_share_geometry_fonts_and_country_controls_labels():
     lt=deepcopy(raw);lt['country']='LT'
     with pymupdf.open(stream=render_native({'bank':st['bank'],'_native_data':raw}),filetype='pdf') as lv_doc, pymupdf.open(stream=render_native({'bank':st['bank'],'_native_data':lt}),filetype='pdf') as lt_doc:
         assert len(lv_doc)==len(lt_doc)==1
-        assert lv_doc[0].rect==lt_doc[0].rect
-        assert lv_doc[0].rect.width>lv_doc[0].rect.height
-        assert [d['rect'] for d in lv_doc[0].get_drawings()]==[d['rect'] for d in lt_doc[0].get_drawings()]
+        assert lv_doc[0].rect==pymupdf.Rect(0,0,612,792)
+        assert lt_doc[0].rect.width>lt_doc[0].rect.height
         assert {f[3] for f in lv_doc[0].get_fonts()}=={f[3] for f in lt_doc[0].get_fonts()}
         assert 'Konta pārskats' in ' '.join(lv_doc[0].get_text().split())
         assert 'Sąskaitos išrašas' in ' '.join(lt_doc[0].get_text().split())
+        assert 'Darījuma detaļas' in ' '.join(lv_doc[0].get_text().split())
+        assert 'Trans. Nr.' in ' '.join(lv_doc[0].get_text().split())
+
+
+def test_latvia_long_description_survives_page_breaks_and_preserves_totals():
+    import pymupdf
+    st=compute_statement(parse_form(form(country='LV')), [dict(date='2026-09-01',time='12:00',merchant='Test Example',amount=Decimal('-1'))])
+    raw=native_data(st)
+    raw['transactions'][0]['details']='\n'.join(f'DETAIL_{n:03}' for n in range(140))
+    with pymupdf.open(stream=render_native({'bank':st['bank'],'_native_data':raw}),filetype='pdf') as doc:
+        assert len(doc)>1
+        text=' '.join(' '.join(page.get_text().split()) for page in doc)
+        assert all(text.count(f'DETAIL_{n:03}')==1 for n in range(140))
+        assert '+99.00' in text
+        assert all('ТЕСТОВЫЙ ОБРАЗЕЦ' in ' '.join(page.get_text().split()) for page in doc)
 
 
 def test_bank_fields_reach_native_data_but_not_ai_prompt():

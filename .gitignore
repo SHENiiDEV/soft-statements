@@ -19,6 +19,7 @@
 !/citadele-statement/
 /citadele-statement/*
 !/citadele-statement/generator.py
+!/citadele-statement/latvian.py
 !/citadele-statement/constants.py
 !/citadele-statement/finance.py
 !/citadele-statement/layout.py
