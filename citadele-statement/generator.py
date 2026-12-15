@@ -304,11 +304,9 @@ class CitadeleStatementGenerator:
 
         if latvian:
             for page in doc:
-                page.insert_textbox(pymupdf.Rect(430,4,813,25),
-                    'TESTA PARAUGS / ТЕСТОВЫЙ ОБРАЗЕЦ',fontname='F_BOLD',fontsize=8,
+                page.insert_textbox(pymupdf.Rect(430,575,813,593),
+                    'ТЕСТОВЫЙ ОБРАЗЕЦ',fontname='F_BOLD',fontsize=9,
                     align=2,color=(0.7,0,0.12),overlay=True)
-                page.insert_text(pymupdf.Point(215,330),'TESTA PARAUGS',fontname='F_BOLD',
-                    fontsize=44,color=(0.7,0,0.12),fill_opacity=0.16,overlay=True)
         return doc
 
     def render_to_file(self, data: Dict[str, Any], output_path: str):

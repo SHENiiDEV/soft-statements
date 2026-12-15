@@ -47,15 +47,25 @@ def test_latvia_pdf_editor_recalculates_and_keeps_test_label():
     pages=PdfReader(BytesIO(pdf)).pages
     assert len(pages)==1
     text=' '.join(pages[0].extract_text().replace('\u00ad','-').split())
-    for expected in ['Konta pārskats','Personas kods','TEST-CODE-000','75.00','TESTA PARAUGS','ТЕСТОВЫЙ ОБРАЗЕЦ']:
+    for expected in ['Konta pārskats','Personas kods','TEST-CODE-000','75.00','ТЕСТОВЫЙ ОБРАЗЕЦ']:
         assert expected in text
 
 
 def test_latvia_test_label_on_every_page():
+    import pymupdf
     st=compute_statement(parse_form(form(country='LV')), [dict(date='2026-09-01',time='12:00',merchant='Test Example',amount=Decimal('-1')) for _ in range(90)])
-    pages=PdfReader(BytesIO(render_native(st))).pages
+    blob=render_native(st)
+    pages=PdfReader(BytesIO(blob)).pages
     assert len(pages)>1
     assert all('ТЕСТОВЫЙ ОБРАЗЕЦ' in ' '.join(page.extract_text().split()) for page in pages)
+    assert all('TESTA PARAUGS' not in ' '.join(page.extract_text().split()) for page in pages)
+    with pymupdf.open(stream=blob,filetype='pdf') as doc:
+        for page in doc:
+            labels=[span for block in page.get_text('dict')['blocks'] for line in block.get('lines',[]) for span in line['spans']
+                    if ' '.join(span['text'].split())=='ТЕСТОВЫЙ ОБРАЗЕЦ']
+            assert len(labels)==1
+            assert labels[0]['bbox'][1]>=page.rect.height-25
+            assert labels[0]['bbox'][3]<page.rect.height
 
 
 def test_citadele_languages_share_geometry_fonts_and_country_controls_labels():
