@@ -1,5 +1,6 @@
 """Existing statement projects exposed as templates, without changing their engines."""
 from pathlib import Path
+from functools import lru_cache
 import os
 from bank_variants import variants
 
@@ -32,6 +33,20 @@ NATIVE_IDS = {b['id'] for b in NATIVE_BANKS}
 for _bank in NATIVE_BANKS:
     _bank['variants'] = variants(_bank['id'], _bank['default_country'])
     _bank['supported_countries'] = list(_bank['variants'])
+
+
+@lru_cache(maxsize=256)
+def _pdf_country(path, mtime_ns, size, default):
+    """Legacy sample filenames do not identify their country. Cache by file revision."""
+    try:
+        import pymupdf
+        with pymupdf.open(path) as doc:
+            text = doc[0].get_text().casefold()
+        if 'konta pārskats' in text or 'sākuma atlikums' in text:
+            return 'LV'
+    except (OSError,ValueError,RuntimeError,IndexError):
+        pass
+    return default
 
 
 def project(bank_id):
@@ -71,6 +86,9 @@ def _sample_files(bank_id):
                     country = value.get('country') or ('LV' if bank_id=='swedbank' and value.get('language')=='lv' else country)
                 elif path.stem.lower().endswith(('-lv','_lv')):
                     country = 'LV'
+                elif bank_id in {'citadele','swedbank'}:
+                    stat=path.stat()
+                    country=_pdf_country(str(path),stat.st_mtime_ns,stat.st_size,country)
                 yield dict(id=sid,name=rel,kind=path.suffix[1:].lower(),country=country),path
 
 

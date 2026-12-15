@@ -77,3 +77,13 @@ def test_legacy_documents_keep_their_actual_template(bank,old_country,rendered_c
     assert raw['country']==rendered_country
     assert raw['language']==('lt' if bank=='citadele' else 'en')
     assert (raw['doc_nr'] if bank=='citadele' else raw['customer']['personalCode'])=='SAMPLE'
+
+
+def test_legacy_pdf_sample_country_is_detected_from_its_contents(tmp_path,monkeypatch):
+    from native_banks import ROOT,samples
+    folder=tmp_path/'citadele'
+    folder.mkdir()
+    (folder/'arbitrary-name.pdf').write_bytes((ROOT/'public-samples/citadele/example-lv.pdf').read_bytes())
+    monkeypatch.setenv('PRIVATE_SAMPLES_DIR',str(tmp_path))
+    assert any(s['name']=='private/arbitrary-name.pdf' for s in samples('citadele','LV'))
+    assert not any(s['name']=='private/arbitrary-name.pdf' for s in samples('citadele','LT'))
