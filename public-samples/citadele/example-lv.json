@@ -1,0 +1,35 @@
+{
+  "country": "LV",
+  "language": "lv",
+  "account_holder": "Test Example",
+  "doc_nr": "TEST-CODE-000",
+  "address": "1 Example Street, Test City",
+  "iban": "LV00DEMO0000000000000",
+  "account_type": "C smart",
+  "currency": "EUR",
+  "date_from": "01.09.2026",
+  "date_to": "30.09.2026",
+  "opening_balance": "100.00",
+  "transactions": [
+    {
+      "date": "02.09.2026",
+      "type": "PIRKUMS",
+      "counterparty": "Example Groceries",
+      "details": "Test card purchase",
+      "payment_no": "TEST-1",
+      "bank_ref": "TEST-REF-1",
+      "debit": "12.50",
+      "credit": ""
+    },
+    {
+      "date": "04.09.2026",
+      "type": "IENĀKOŠAIS MAKSĀJUMS",
+      "counterparty": "Example Company",
+      "details": "Test credit",
+      "payment_no": "TEST-2",
+      "bank_ref": "TEST-REF-2",
+      "debit": "",
+      "credit": "50.00"
+    }
+  ]
+}

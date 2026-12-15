@@ -54,6 +54,7 @@
       <h1>2. Владелец и счёт</h1>
       <label>ФИО владельца<input name="account_holder" value="Anna Example" maxlength="80" required></label>
       <label>Адрес владельца<input name="holder_address" value="1 Example Street, Test City" maxlength="200" required></label>
+      <div id="bank-fields"></div>
       <label>Номер счёта / IBAN
         <span class="with-button">
           <input name="iban" placeholder="Пусто — сгенерируется автоматически" maxlength="40" spellcheck="false">
@@ -62,7 +63,7 @@
       </label>
       <div class="pair">
         <label>Страна<select name="country">
-          {% for code, c in countries.items() %}<option value="{{ code }}">{{ c.name }} ({{ code }})</option>{% endfor %}
+          {% for code in banks[0].supported_countries %}<option value="{{ code }}">{{ countries[code].name }} ({{ code }})</option>{% endfor %}
         </select></label>
         <label>Валюта<select name="currency">
           {% for code, c in currencies.items() %}<option value="{{ code }}">{{ code }} · {{ c.name }}</option>{% endfor %}

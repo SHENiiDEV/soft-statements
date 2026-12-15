@@ -11,6 +11,11 @@ def run(bank, input_path, output_path):
     os.chdir(root)
     sys.path[0] = str(root)
     raw = json.loads(Path(input_path).read_text(encoding='utf-8'))
+    if bank == 'citadele' and raw.get('country') == 'LV':
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        from citadele_lv import render_to_file
+        render_to_file(raw,output_path)
+        return
     if bank in {'chase', 'starling'}:
         from generate_statement import load_statement_from_json
         if bank == 'chase':

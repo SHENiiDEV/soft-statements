@@ -22,8 +22,10 @@ SCENARIO = ("Клиент катается на такси и ходит в ре
 
 
 def form(**changes):
+    bank = get_bank(changes.get('bank_id','citadele'))
     return {"bank_id": "citadele", "account_holder": "Анна <Примерова>", "holder_address": "Сказочная, 1",
-            "country": "EE", "currency": "EUR", "date_from": "2026-09-01", "date_to": "2026-11-30",
+            "country": bank['default_country'] if bank else 'LT', "personal_code": "TEST-CODE-000",
+            "currency": "EUR", "date_from": "2026-09-01", "date_to": "2026-11-30",
             "opening_balance": "100", "salary_amount": "1500.50", "salary_day": "31",
             "salary_sender": "Näidis Tarkvara OÜ", "scenario": SCENARIO, "use_ai": False, "seed": 7, **changes}
 

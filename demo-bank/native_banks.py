@@ -1,6 +1,7 @@
 """Existing statement projects exposed as templates, without changing their engines."""
 from pathlib import Path
 import os
+from bank_variants import variants
 
 ROOT = Path(__file__).resolve().parent.parent
 # id, name, country, currency, colour
@@ -28,6 +29,9 @@ NATIVE_BANKS = [dict(
     statement_title='Account Statement', native=True,
 ) for key, name, country, currency, colour in SPECS]
 NATIVE_IDS = {b['id'] for b in NATIVE_BANKS}
+for _bank in NATIVE_BANKS:
+    _bank['variants'] = variants(_bank['id'], _bank['default_country'])
+    _bank['supported_countries'] = list(_bank['variants'])
 
 
 def project(bank_id):
@@ -62,11 +66,16 @@ def _sample_files(bank_id):
                 elif any(word in path.stem.lower() for word in ('font','logo','stamp','debug','crop','unicode')):continue
                 rel=prefix+path.relative_to(directory).as_posix()
                 sid=hashlib.sha256(rel.encode()).hexdigest()[:16]
-                yield dict(id=sid,name=rel,kind=path.suffix[1:].lower()),path
+                country = next(b['default_country'] for b in NATIVE_BANKS if b['id']==bank_id)
+                if path.suffix.lower()=='.json' and isinstance(value,dict):
+                    country = value.get('country') or ('LV' if bank_id=='swedbank' and value.get('language')=='lv' else country)
+                elif path.stem.lower().endswith(('-lv','_lv')):
+                    country = 'LV'
+                yield dict(id=sid,name=rel,kind=path.suffix[1:].lower(),country=country),path
 
 
-def samples(bank_id):
-    return [item for item,_ in _sample_files(bank_id)]
+def samples(bank_id,country=None):
+    return [item for item,_ in _sample_files(bank_id) if country is None or item['country']==country]
 
 
 def sample_path(bank_id,sample_id):

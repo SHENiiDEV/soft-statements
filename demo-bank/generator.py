@@ -46,6 +46,7 @@ class Form:
     scenario: str = ""
     use_ai: bool = True
     seed: int | None = None
+    bank_fields: dict = field(default_factory=dict)
 
     @property
     def days(self):
@@ -138,6 +139,10 @@ def parse_form(data):
     country = str(data.get("country") or bank["default_country"]).strip().upper()
     if country not in COUNTRIES:
         raise FormError("Выберите страну из списка.")
+    if country not in bank['supported_countries']:
+        raise FormError('Для выбранного банка нет шаблона этой страны.')
+    bank_fields = {spec['key']: _text(data, spec['key'], spec['label'], spec['max_length'], spec['required'])
+                   for spec in bank['variants'][country]['fields']}
     currency = str(data.get("currency") or bank["default_currency"]).strip().upper()
     if currency not in CURRENCIES:
         raise FormError("Выберите валюту из списка.")
@@ -151,6 +156,8 @@ def parse_form(data):
     iban = normalize_iban(data.get("iban"))
     if iban and not IBAN_RE.match(iban):
         raise FormError("IBAN: 15–34 латинских букв и цифр, начиная с кода страны (или оставьте пустым).")
+    if iban and not iban.startswith(country):
+        raise FormError('Код страны в IBAN должен совпадать с выбранной страной шаблона.')
     if not iban:
         iban = generate_iban(country, bank)
     salary_amount = _money(data, "salary_amount", "Зарплата", default=ZERO)
@@ -176,6 +183,7 @@ def parse_form(data):
         scenario=_text(data, "scenario", "Сценарий транзакций", 4000, required=False),
         use_ai=True if use_ai is None else bool(use_ai),
         seed=seed,
+        bank_fields=bank_fields,
     )
 
 
@@ -299,6 +307,7 @@ def compute_statement(form, transactions, source="fallback", warnings=None, rng=
         "bank": {k: bank[k] for k in ("id", "name", "tagline", "legal_entity", "license_number",
                                         "bank_address", "bic", "palette", "layout_style", "statement_title")},
         "account_holder": form.account_holder, "holder_address": form.holder_address,
+        "bank_fields": dict(form.bank_fields),
         "iban": form.iban, "iban_pretty": format_iban(form.iban), "bic": bank["bic"],
         "country": form.country, "country_name": country["name"],
         "currency": form.currency, "symbol": CURRENCIES[form.currency]["symbol"],

@@ -112,7 +112,8 @@ def logout():
 
 def _public_banks():
     keys = ("id", "name", "tagline", "legal_entity", "license_number", "bank_address", "bic", "palette",
-            "layout_style", "layout_label", "default_currency", "default_country", "statement_title")
+            "layout_style", "layout_label", "default_currency", "default_country", "statement_title",
+            "supported_countries", "variants")
     return [{**{k: bank[k] for k in keys}, "native": bank.get("native", False),
              "supported_currencies": ["GBP"] if bank["id"] in {"halifax", "hsbc", "lloyds", "natwest", "starling"} else list(CURRENCIES)}
             for bank in list_banks()]
@@ -149,13 +150,13 @@ def api_banks():
 @app.get("/api/iban")
 @login_required
 def api_iban():
-    country = (request.args.get("country") or "GB").upper()
-    if country not in COUNTRIES:
-        return jsonify(error="Неизвестная страна."), 400
     bank_id = request.args.get("bank_id")
     bank = get_bank(bank_id) if bank_id else default_bank()
     if not bank:
         return jsonify(error="Выберите банк из списка."), 400
+    country = (request.args.get('country') or bank['default_country']).upper()
+    if country not in bank['supported_countries']:
+        return jsonify(error='Для выбранного банка нет шаблона этой страны.'),400
     iban = generate_iban(country, bank, random.Random())
     return jsonify(iban=iban, pretty=" ".join(iban[i:i + 4] for i in range(0, len(iban), 4)))
 
@@ -275,9 +276,12 @@ def native_error(error):
 @app.get("/api/banks/<bank_id>/samples")
 @login_required
 def bank_samples(bank_id):
+    country = request.args.get('country')
+    if country and (not get_bank(bank_id) or country not in get_bank(bank_id)['supported_countries']):
+        return jsonify(error='Для выбранного банка нет шаблона этой страны.'),400
     if bank_id not in NATIVE_IDS:
         return jsonify(error="У банка нет исходных примеров."), 404
-    return jsonify(samples(bank_id))
+    return jsonify(samples(bank_id,country))
 
 
 def _wise_legacy_metadata():

@@ -23,6 +23,10 @@ def render_native(statement):
     if statement.get('_sample_pdf'):
         return statement['_sample_pdf']
     raw = statement.get('_native_data') or native_data(statement)
+    from banks import get_bank
+    country = raw.get('country')
+    if country is not None and (not isinstance(country,str) or country not in get_bank(bank_id)['supported_countries']):
+        raise NativeError('Для выбранного банка нет шаблона этой страны.')
     with TemporaryDirectory(prefix='statement-') as folder:
         source, target = Path(folder)/'input.json', Path(folder)/'output.pdf'
         source.write_text(json.dumps(raw, ensure_ascii=False), encoding='utf-8')

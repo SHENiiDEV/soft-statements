@@ -42,8 +42,33 @@ function templateThumb(bank) {
   return wrap;
 }
 
+let activeVariantKey = null;
+const variantDrafts = new Map();
+function renderBankFields() {
+  if (activeVariantKey) variantDrafts.set(activeVariantKey, Object.fromEntries(
+    [...$("bank-fields").querySelectorAll('input')].map(input => [input.name, input.value])));
+  const bank = selectedBank();
+  activeVariantKey = `${bank.id}:${form.country.value}`;
+  const saved = variantDrafts.get(activeVariantKey) || {};
+  $("bank-fields").replaceChildren(...bank.variants[form.country.value].fields.map(spec => {
+    const label = el('label', `${spec.label}${spec.required ? ' *' : ' (необязательно)'}`);
+    const input = document.createElement('input');
+    input.name = spec.key;
+    input.maxLength = spec.max_length;
+    input.required = spec.required;
+    input.value = saved[spec.key] || '';
+    label.append(input);
+    return label;
+  }));
+}
+
 function renderBank() {
   const bank = selectedBank();
+  const previous = form.country.value;
+  form.country.replaceChildren(...bank.supported_countries.map(code => new Option(`${COUNTRIES[code].name} (${code})`, code)));
+  form.country.value = bank.supported_countries.includes(previous) ? previous : bank.default_country;
+  if (form.iban.value && !form.iban.value.replace(/\s/g, '').toUpperCase().startsWith(form.country.value)) form.iban.value = '';
+  renderBankFields();
   for (const option of form.currency.options) option.disabled = !bank.supported_currencies.includes(option.value);
   if (!bank.supported_currencies.includes(form.currency.value)) form.currency.value = bank.default_currency;
   $("native-samples").hidden = !bank.native;
@@ -55,13 +80,18 @@ function renderBank() {
     ? el("p", "Выберите тестовый пример, чтобы посмотреть исходную вёрстку банка.", "muted")
     : templateThumb(bank));
   if (!form.currency.dataset.touched) form.currency.value = bank.default_currency;
-  if (!form.country.dataset.touched) form.country.value = bank.default_country;
   invalidate();
 }
 form.bank_id.forEach((radio) => radio.addEventListener("change", renderBank));
 ["currency", "country"].forEach((name) => form[name].addEventListener("change", () => { form[name].dataset.touched = "1"; }));
 form.country.addEventListener("change", () => {
+  if (form.iban.value && !form.iban.value.replace(/\s/g, '').toUpperCase().startsWith(form.country.value)) form.iban.value = '';
   if (!form.currency.dataset.touched) form.currency.value = COUNTRIES[form.country.value].currency;
+  renderBankFields();
+  $("sample-editor").hidden = true;
+  $("sample-select").replaceChildren(new Option('Загрузка примеров…', ''));
+  loadSamples(selectedBank().id);
+  invalidate();
 });
 
 // ---------- IBAN ----------
@@ -136,6 +166,7 @@ function show(st) {
 }
 
 async function preview() {
+  if (!form.reportValidity()) return;
   $("error").hidden = true;
   busy($("preview-btn"), "Генерируем…", true);
   try {
@@ -196,12 +227,13 @@ form.addEventListener("submit", (event) => { event.preventDefault(); download();
 let sampleRequest = 0;
 async function loadSamples(bankId) {
   const requestId = ++sampleRequest;
+  const country = form.country.value;
   try {
-    const response = await fetch(`/api/banks/${bankId}/samples`);
+    const response = await fetch(`/api/banks/${bankId}/samples?country=${encodeURIComponent(country)}`);
     if (response.status === 401) return location.assign('/login');
     const items = await response.json();
     if (!response.ok) throw new Error(items.error);
-    if (requestId !== sampleRequest || selectedBank().id !== bankId) return;
+    if (requestId !== sampleRequest || selectedBank().id !== bankId || form.country.value !== country) return;
     $("sample-select").replaceChildren(new Option(`Выберите пример (${items.length})`, ""),
       ...items.map(item => {const option = new Option(`${item.kind.toUpperCase()} · ${item.name}`, item.id); option.dataset.kind = item.kind; return option;}));
   } catch (error) { showError(error.message); }
