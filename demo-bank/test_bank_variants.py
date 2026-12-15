@@ -46,7 +46,7 @@ def test_latvia_pdf_editor_recalculates_and_keeps_test_label():
     pdf=render_native({'bank':st['bank'],'_native_data':raw})
     pages=PdfReader(BytesIO(pdf)).pages
     assert len(pages)==1
-    text=pages[0].extract_text()
+    text=' '.join(pages[0].extract_text().replace('\u00ad','-').split())
     for expected in ['Konta pārskats','Personas kods','TEST-CODE-000','75.00','TESTA PARAUGS','ТЕСТОВЫЙ ОБРАЗЕЦ']:
         assert expected in text
 
@@ -55,7 +55,24 @@ def test_latvia_test_label_on_every_page():
     st=compute_statement(parse_form(form(country='LV')), [dict(date='2026-09-01',time='12:00',merchant='Test Example',amount=Decimal('-1')) for _ in range(90)])
     pages=PdfReader(BytesIO(render_native(st))).pages
     assert len(pages)>1
-    assert all('ТЕСТОВЫЙ ОБРАЗЕЦ' in page.extract_text() for page in pages)
+    assert all('ТЕСТОВЫЙ ОБРАЗЕЦ' in ' '.join(page.extract_text().split()) for page in pages)
+
+
+def test_citadele_languages_share_geometry_fonts_and_country_controls_labels():
+    from copy import deepcopy
+    import pymupdf
+    st=compute_statement(parse_form(form(country='LV')), [dict(date='2026-09-01',time='12:00',merchant='Test Example',amount=Decimal('-12.50'))])
+    raw=native_data(st)
+    raw['language']='lt'  # Country, rather than user-editable language, selects the variant.
+    lt=deepcopy(raw);lt['country']='LT'
+    with pymupdf.open(stream=render_native({'bank':st['bank'],'_native_data':raw}),filetype='pdf') as lv_doc, pymupdf.open(stream=render_native({'bank':st['bank'],'_native_data':lt}),filetype='pdf') as lt_doc:
+        assert len(lv_doc)==len(lt_doc)==1
+        assert lv_doc[0].rect==lt_doc[0].rect
+        assert lv_doc[0].rect.width>lv_doc[0].rect.height
+        assert [d['rect'] for d in lv_doc[0].get_drawings()]==[d['rect'] for d in lt_doc[0].get_drawings()]
+        assert {f[3] for f in lv_doc[0].get_fonts()}=={f[3] for f in lt_doc[0].get_fonts()}
+        assert 'Konta pārskats' in ' '.join(lv_doc[0].get_text().split())
+        assert 'Sąskaitos išrašas' in ' '.join(lt_doc[0].get_text().split())
 
 
 def test_bank_fields_reach_native_data_but_not_ai_prompt():

@@ -23,6 +23,24 @@ from logo import draw_citadele_logo
 from finance import calculate_financial_summary, to_decimal, format_amount
 from layout import LayoutRow, plan_document_pages
 
+LATVIAN = {
+    'Sąskaitos išrašas': 'Konta pārskats',
+    'Asmens kodas / dokumento nr.:': 'Personas kods / Reģ. Nr.:',
+    'Sąskaitos numeris (IBAN):': 'Konta numurs (IBAN):',
+    'Sąskaitos tipas:': 'Konta veids:', 'Atsiskaitomoji sąskaita': 'Norēķinu konts',
+    'Valiuta:': 'Valūta:', 'Nuo': 'No', 'iki': 'līdz',
+    'Pradinis likutis:': 'Sākuma atlikums:',
+    'Data': 'Datums', 'Tipas': 'Veids', 'Gavėjas / mokėtojas': 'Saņēmējs / maksātājs',
+    'Paskirtis': 'Maksājuma mērķis', 'Mokėjimo nr.': 'Maksājuma nr.',
+    'Banko nuor.': 'Bankas ats.', 'Deb. suma': 'Debets', 'Kred. suma': 'Kredīts',
+    'Debeto apyvarta:': 'Debeta apgrozījums:', 'Kredito apyvarta:': 'Kredīta apgrozījums:',
+    'Galutinis likutis:': 'Beigu atlikums:', 'Komisinis atlyginimas': 'Komisijas maksa',
+    'Bendra įvykdytų mokėjimų suma be komisinių mokesčių': 'Izpildīto maksājumu kopsumma bez komisijas maksām',
+    'banka" Lietuvos': 'banka" Lietuvas', 'filialasRegistracijos': 'filiāle. Reģistrācijas',
+    'kodas: 304940934': 'kods: 304940934', 'PVM mokėtojo kodas': 'PVN maksātāja kods',
+    'Telefonas: (+370) 5 221 9091': 'Tālrunis: (+370) 5 221 9091',
+}
+
 class CitadeleStatementGenerator:
     def __init__(self, font_regular_path: str = FONT_REGULAR_PATH, font_bold_path: str = FONT_BOLD_PATH):
         self.font_reg_path = font_regular_path
@@ -35,14 +53,19 @@ class CitadeleStatementGenerator:
         Generates a pixel-perfect Citadele statement PDF document from data dictionary.
         """
         doc = pymupdf.open()
+        latvian = data.get('country') == 'LV'
+        def tr(text):
+            return LATVIAN.get(text,text) if latvian else text
         
         # 1. Parse metadata and financial summary
         currency = data.get("currency", "EUR").upper()
         account_holder = data.get("account_holder", "")
         doc_nr = data.get("doc_nr") or data.get("id_code") or ""
+        if latvian and not str(doc_nr).strip():
+            raise ValueError('Personal/registration code is required for this test template')
         address = data.get("address", "")
         iban = data.get("iban", "")
-        account_type = data.get("account_type", "Atsiskaitomoji sąskaita")
+        account_type = data.get("account_type", tr("Atsiskaitomoji sąskaita"))
         date_from = data.get("date_from", "")
         date_to = data.get("date_to", "")
         opening_bal = data.get("opening_balance", "0.00")
@@ -71,18 +94,18 @@ class CitadeleStatementGenerator:
         draw_citadele_logo(p1)
         
         # Client Header
-        p1.insert_text(pymupdf.Point(56.69, 95.63), "Sąskaitos išrašas", fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
+        p1.insert_text(pymupdf.Point(56.69, 95.63), tr("Sąskaitos išrašas"), fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
         p1.insert_text(pymupdf.Point(56.69, 105.23), account_holder, fontname="F_REG", fontsize=FONT_SIZE_BODY)
-        p1.insert_text(pymupdf.Point(56.69, 114.83), f"Asmens kodas / dokumento nr.: {doc_nr}", fontname="F_REG", fontsize=FONT_SIZE_BODY)
+        p1.insert_text(pymupdf.Point(56.69, 114.83), f"{tr('Asmens kodas / dokumento nr.:')} {doc_nr}", fontname="F_REG", fontsize=FONT_SIZE_BODY)
         p1.insert_text(pymupdf.Point(56.69, 124.43), address, fontname="F_REG", fontsize=FONT_SIZE_BODY)
-        p1.insert_text(pymupdf.Point(56.69, 134.03), f"Sąskaitos numeris (IBAN): {iban}", fontname="F_REG", fontsize=FONT_SIZE_BODY)
-        p1.insert_text(pymupdf.Point(56.69, 143.63), f"Sąskaitos tipas: {account_type}", fontname="F_REG", fontsize=FONT_SIZE_BODY)
-        p1.insert_text(pymupdf.Point(56.69, 153.23), f"Valiuta: {currency}", fontname="F_REG", fontsize=FONT_SIZE_BODY)
+        p1.insert_text(pymupdf.Point(56.69, 134.03), f"{tr('Sąskaitos numeris (IBAN):')} {iban}", fontname="F_REG", fontsize=FONT_SIZE_BODY)
+        p1.insert_text(pymupdf.Point(56.69, 143.63), f"{tr('Sąskaitos tipas:')} {account_type}", fontname="F_REG", fontsize=FONT_SIZE_BODY)
+        p1.insert_text(pymupdf.Point(56.69, 153.23), f"{tr('Valiuta:')} {currency}", fontname="F_REG", fontsize=FONT_SIZE_BODY)
         
         # Period and Opening Balance
-        period_str = f"Nuo {date_from} iki {date_to}"
+        period_str = f"{tr('Nuo')} {date_from} {tr('iki')} {date_to}"
         p1.insert_text(pymupdf.Point(56.69, 184.03), period_str, fontname="F_REG", fontsize=FONT_SIZE_BODY)
-        p1.insert_text(pymupdf.Point(OPENING_BALANCE_LABEL_X, 184.03), "Pradinis likutis:", fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
+        p1.insert_text(pymupdf.Point(OPENING_BALANCE_LABEL_X, 184.03), tr("Pradinis likutis:"), fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
         
         init_bal_str = fin["opening_balance_str"]
         init_bal_w = self.f_bold.text_length(init_bal_str, FONT_SIZE_BODY)
@@ -96,20 +119,20 @@ class CitadeleStatementGenerator:
         shape_hdr.commit()
         
         headers_left = [
-            ("Data", 59.19),
-            ("Tipas", 110.21),
-            ("Gavėjas / mokėtojas", 220.77),
-            ("Paskirtis", 407.85),
-            ("Mokėjimo nr.", 532.58),
-            ("Banko nuor.", 617.62)
+            (tr("Data"), 59.19),
+            (tr("Tipas"), 110.21),
+            (tr("Gavėjas / mokėtojas"), 220.77),
+            (tr("Paskirtis"), 407.85),
+            (tr("Mokėjimo nr."), 532.58),
+            (tr("Banko nuor."), 617.62)
         ]
         for h_txt, h_x in headers_left:
             p1.insert_text(pymupdf.Point(h_x, 198.13), h_txt, fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
 
-        deb_hdr_w = self.f_bold.text_length("Deb. suma", FONT_SIZE_BODY)
-        kred_hdr_w = self.f_bold.text_length("Kred. suma", FONT_SIZE_BODY)
-        p1.insert_text(pymupdf.Point(DEB_SUMA_RIGHT_EDGE - deb_hdr_w, 198.13), "Deb. suma", fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
-        p1.insert_text(pymupdf.Point(KRED_SUMA_RIGHT_EDGE - kred_hdr_w, 198.13), "Kred. suma", fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
+        deb_hdr_w = self.f_bold.text_length(tr("Deb. suma"), FONT_SIZE_BODY)
+        kred_hdr_w = self.f_bold.text_length(tr("Kred. suma"), FONT_SIZE_BODY)
+        p1.insert_text(pymupdf.Point(DEB_SUMA_RIGHT_EDGE - deb_hdr_w, 198.13), tr("Deb. suma"), fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
+        p1.insert_text(pymupdf.Point(KRED_SUMA_RIGHT_EDGE - kred_hdr_w, 198.13), tr("Kred. suma"), fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
 
         # Helper to render transaction rows on a page
         def render_rows_on_page(page, rows_to_render, start_y):
@@ -180,28 +203,28 @@ class CitadeleStatementGenerator:
             y_s0 = y_start
             
             # Line 1: Debeto apyvarta:
-            lbl1 = "Debeto apyvarta:"
+            lbl1 = tr("Debeto apyvarta:")
             page.insert_text(pymupdf.Point(TOTALS_LABEL_RIGHT_EDGE - self.f_reg.text_length(lbl1, FONT_SIZE_BODY), y_s0), lbl1, fontname="F_REG", fontsize=FONT_SIZE_BODY)
             val1 = fin["debit_turnover_str"]
             page.insert_text(pymupdf.Point(TOTALS_VALUE_RIGHT_EDGE - self.f_reg.text_length(val1, FONT_SIZE_BODY), y_s0), val1, fontname="F_REG", fontsize=FONT_SIZE_BODY)
             
             # Line 2: Kredito apyvarta: (+13.44 pt)
             y_s1 = y_s0 + 13.44
-            lbl2 = "Kredito apyvarta:"
+            lbl2 = tr("Kredito apyvarta:")
             page.insert_text(pymupdf.Point(TOTALS_LABEL_RIGHT_EDGE - self.f_reg.text_length(lbl2, FONT_SIZE_BODY), y_s1), lbl2, fontname="F_REG", fontsize=FONT_SIZE_BODY)
             val2 = fin["credit_turnover_str"]
             page.insert_text(pymupdf.Point(TOTALS_VALUE_RIGHT_EDGE - self.f_reg.text_length(val2, FONT_SIZE_BODY), y_s1), val2, fontname="F_REG", fontsize=FONT_SIZE_BODY)
 
             # Line 3: Galutinis likutis: (+13.44 pt)
             y_s2 = y_s1 + 13.44
-            lbl3 = "Galutinis likutis:"
+            lbl3 = tr("Galutinis likutis:")
             page.insert_text(pymupdf.Point(TOTALS_LABEL_RIGHT_EDGE - self.f_bold.text_length(lbl3, FONT_SIZE_BODY), y_s2), lbl3, fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
             val3 = fin["closing_balance_str"]
             page.insert_text(pymupdf.Point(TOTALS_VALUE_RIGHT_EDGE - self.f_bold.text_length(val3, FONT_SIZE_BODY), y_s2), val3, fontname="F_BOLD", fontsize=FONT_SIZE_BODY)
 
             # Line 4: Komisinis atlyginimas (+9.60 pt)
             y_s3 = y_s2 + 9.60
-            lbl4 = "Komisinis atlyginimas"
+            lbl4 = tr("Komisinis atlyginimas")
             page.insert_text(pymupdf.Point(TOTALS_VALUE_RIGHT_EDGE - self.f_reg.text_length(lbl4, FONT_SIZE_BODY), y_s3), lbl4, fontname="F_REG", fontsize=FONT_SIZE_BODY)
             
             # Line 5: Fee value (e.g. 0.00 EUR or -0.80 EUR) (+9.60 pt)
@@ -211,7 +234,7 @@ class CitadeleStatementGenerator:
 
             # Line 6: Bendra įvykdytų mokėjimų suma be komisinių mokesčių (+9.60 pt)
             y_s5 = y_s4 + 9.60
-            lbl5 = "Bendra įvykdytų mokėjimų suma be komisinių mokesčių"
+            lbl5 = tr("Bendra įvykdytų mokėjimų suma be komisinių mokesčių")
             page.insert_text(pymupdf.Point(TOTALS_WIDE_VALUE_RIGHT_EDGE - self.f_reg.text_length(lbl5, FONT_SIZE_BODY), y_s5), lbl5, fontname="F_REG", fontsize=FONT_SIZE_BODY)
 
             # Line 7: Net payments value (+9.60 pt)
@@ -226,6 +249,9 @@ class CitadeleStatementGenerator:
             l1 = "Jūsų indėlis yra apdraustas. Tai reiškia, kad nesant galimybei atgauti banko indėlį, už jį bus išmokėta indėlių draudimo išmoka pagal Latvijos Indėlių garantijų įstatymą. Išsamią informaciją apie draudžiamą sumą,"
             l2 = "sąlygas, išmokėjimo tvarką ir Latvijos Indėlių draudimo fondo kontaktus rasite mūsų svetainėje skiltyje Taupymas > Indėlininkų apsauga. "
             url = "www.citadele.lt"
+            if latvian:
+                l1 = 'Šis ir testēšanai paredzēts konta pārskata paraugs. Tas nav bankas izsniegts dokuments.'
+                l2 = 'Paraugā izmantota esošā Lietuvas veidne ar latviskiem uzrakstiem. '
             
             x_foot = FOOTER_LEFT_MARGIN
             page.insert_text(pymupdf.Point(x_foot, y_start), l1, fontname="F_REG", fontsize=FONT_SIZE_BODY)
@@ -236,16 +262,16 @@ class CitadeleStatementGenerator:
             # Bank details (size 6.0 pt)
             y_bank = y_start + 46.08
             page.insert_text(pymupdf.Point(x_foot, y_bank), "AS \"Citadele", fontname="F_REG", fontsize=FONT_SIZE_SMALL)
-            page.insert_text(pymupdf.Point(x_foot, y_bank + 7.20), "banka\" Lietuvos", fontname="F_REG", fontsize=FONT_SIZE_SMALL)
-            page.insert_text(pymupdf.Point(x_foot, y_bank + 14.40), "filialasRegistracijos", fontname="F_REG", fontsize=FONT_SIZE_SMALL)
-            page.insert_text(pymupdf.Point(x_foot, y_bank + 21.60), "kodas: 304940934", fontname="F_REG", fontsize=FONT_SIZE_SMALL)
-            page.insert_text(pymupdf.Point(x_foot, y_bank + 28.80), "PVM mokėtojo kodas", fontname="F_REG", fontsize=FONT_SIZE_SMALL)
+            page.insert_text(pymupdf.Point(x_foot, y_bank + 7.20), tr("banka\" Lietuvos"), fontname="F_REG", fontsize=FONT_SIZE_SMALL)
+            page.insert_text(pymupdf.Point(x_foot, y_bank + 14.40), tr("filialasRegistracijos"), fontname="F_REG", fontsize=FONT_SIZE_SMALL)
+            page.insert_text(pymupdf.Point(x_foot, y_bank + 21.60), tr("kodas: 304940934"), fontname="F_REG", fontsize=FONT_SIZE_SMALL)
+            page.insert_text(pymupdf.Point(x_foot, y_bank + 28.80), tr("PVM mokėtojo kodas"), fontname="F_REG", fontsize=FONT_SIZE_SMALL)
             page.insert_text(pymupdf.Point(x_foot, y_bank + 36.00), "LT100012055611", fontname="F_REG", fontsize=FONT_SIZE_SMALL)
 
             page.insert_text(pymupdf.Point(129.56, y_bank + 28.80), "Konstitucijos pr. 18B,", fontname="F_REG", fontsize=FONT_SIZE_SMALL)
             page.insert_text(pymupdf.Point(129.56, y_bank + 36.00), "LT-09308 Vilnius, Lietuva", fontname="F_REG", fontsize=FONT_SIZE_SMALL)
 
-            page.insert_text(pymupdf.Point(200.42, y_bank + 36.00), "Telefonas: (+370) 5 221 9091", fontname="F_REG", fontsize=FONT_SIZE_SMALL)
+            page.insert_text(pymupdf.Point(200.42, y_bank + 36.00), tr("Telefonas: (+370) 5 221 9091"), fontname="F_REG", fontsize=FONT_SIZE_SMALL)
             page.insert_text(pymupdf.Point(x_foot, 585.84), timestamp, fontname="F_REG", fontsize=FONT_SIZE_SMALL)
 
         # Decide placement of Summary and Footer
@@ -276,6 +302,13 @@ class CitadeleStatementGenerator:
                 p_foot = create_page()
                 render_legal_footer(p_foot, 51.96)
 
+        if latvian:
+            for page in doc:
+                page.insert_textbox(pymupdf.Rect(430,4,813,25),
+                    'TESTA PARAUGS / ТЕСТОВЫЙ ОБРАЗЕЦ',fontname='F_BOLD',fontsize=8,
+                    align=2,color=(0.7,0,0.12),overlay=True)
+                page.insert_text(pymupdf.Point(215,330),'TESTA PARAUGS',fontname='F_BOLD',
+                    fontsize=44,color=(0.7,0,0.12),fill_opacity=0.16,overlay=True)
         return doc
 
     def render_to_file(self, data: Dict[str, Any], output_path: str):

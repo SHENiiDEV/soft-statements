@@ -41,7 +41,7 @@ def _pdf_country(path, mtime_ns, size, default):
     try:
         import pymupdf
         with pymupdf.open(path) as doc:
-            text = doc[0].get_text().casefold()
+            text = ' '.join(doc[0].get_text().casefold().split())
         if 'konta pārskats' in text or 'sākuma atlikums' in text:
             return 'LV'
     except (OSError,ValueError,RuntimeError,IndexError):
