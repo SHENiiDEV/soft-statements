@@ -261,3 +261,52 @@ ss -ltn | grep ':5050'
 Если UFW уже включён, разрешите веб-трафик: `sudo ufw allow 'Nginx Full'`.
 Порт 5050 наружу открывать не нужно. Если SSH использует нестандартный порт,
 сохраните его существующее разрешение; не меняйте firewall вслепую.
+
+## Каталог операций: перенос приватной базы
+
+`git pull` переносит код. Локальные банковские отчёты и каталог в Git не публикуются.
+Без отдельного переноса каталог на сервере будет содержать только доступные там
+исходники и публичные демонстрационные примеры.
+
+На локальном компьютере из папки проекта соберите согласованную SQLite-копию:
+
+```bash
+demo-bank/.venv/bin/python scripts/build_transaction_catalog.py \
+  --export private-samples/catalog-export/transaction_catalog.sqlite3
+scp private-samples/catalog-export/transaction_catalog.sqlite3 \
+  YOUR_SSH_USER@YOUR_SERVER:/tmp/statements-catalog-import.sqlite3
+```
+
+На сервере обновите код и установите базу в приватный каталог состояния.
+Если база уже существует, сначала сохраните резервную копию. Во время замены
+служба остановлена, поэтому SQLite WAL не конфликтует с новым файлом:
+
+```bash
+cd /var/www/statements.soft-projects.io
+git pull --ff-only
+sudo systemctl stop statements
+sudo install -d -o statements -g statements -m 700 /var/lib/statements
+sudo python3 - <<'PY'
+from pathlib import Path
+import sqlite3
+p=Path('/var/lib/statements/transaction_catalog.sqlite3')
+if p.exists():
+    with sqlite3.connect(p) as src,sqlite3.connect(str(p)+'.before-import') as dst:
+        src.backup(dst)
+    p.unlink()
+for suffix in ('-wal','-shm'):
+    Path(str(p)+suffix).unlink(missing_ok=True)
+PY
+sudo install -o statements -g statements -m 600 \
+  /tmp/statements-catalog-import.sqlite3 /var/lib/statements/transaction_catalog.sqlite3
+sudo rm /tmp/statements-catalog-import.sqlite3
+sudo systemctl start statements
+sudo systemctl status statements --no-pager
+curl --fail http://127.0.0.1:5050/healthz
+```
+
+По умолчанию приложение найдёт каталог рядом с `STATEMENTS_DB`. Если путь изменён,
+добавьте `TRANSACTION_CATALOG_DB=/var/lib/statements/transaction_catalog.sqlite3`
+в корневой `.env` и перезапустите службу. Не размещайте базу в публичной папке Nginx.
+Сканирование на сервере сохраняет импортированные записи, если оригинальные файлы
+есть только локально. Для новых отчётов перенесите обновлённую копию тем же способом.

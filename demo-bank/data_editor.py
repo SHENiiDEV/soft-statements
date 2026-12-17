@@ -147,6 +147,7 @@ def register_data_editor(app,login_required,statements,remember):
         raw,summary=reconcile(bank['id'],raw)
         st=dict(id=uuid.uuid4().hex,bank=bank,date_from='edited',date_to='data',_native_data=raw,
                 _data_editor=True,_editor_revision=0,_data_history=[],_summary=summary)
+        st['_catalog_example']=bool(raw.get('_catalog_example'))
         st['_pdf']=render_native(st)
         remember(st)
         return jsonify(snapshot(st)),201
@@ -174,6 +175,7 @@ def register_data_editor(app,login_required,statements,remember):
             raw=data.get('data')
             st['_data_history'].append(deepcopy(st['_native_data']))
             st['_data_history']=st['_data_history'][-8:]
+        if st.get('_catalog_example') and isinstance(raw,dict):raw={**raw,'_catalog_example':True}
         st['_native_data'],st['_summary']=reconcile(st['bank']['id'],raw)
         st['_pdf']=render_native(st)
         st['_editor_revision']+=1

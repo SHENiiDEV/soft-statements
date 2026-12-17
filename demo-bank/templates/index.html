@@ -23,6 +23,10 @@
 
 <main class="layout">
   <form id="form" class="card form" autocomplete="off">
+    <div class="catalog-mode-tabs" role="group" aria-label="Источник операций">
+      <button type="button" id="source-mode" aria-pressed="true">Из отчётов</button>
+      <button type="button" id="scenario-mode" class="secondary" aria-pressed="false">По сценарию</button>
+    </div>
     <section class="block">
       <h1>1. Банк и шаблон</h1>
       <div id="banks" class="banks" role="radiogroup" aria-label="Выбор банка">
@@ -69,14 +73,14 @@
           {% for code, c in currencies.items() %}<option value="{{ code }}">{{ code }} · {{ c.name }}</option>{% endfor %}
         </select></label>
       </div>
-      <div class="pair">
+      <div class="pair" id="period-fields">
         <label>Период: дата с<input type="date" name="date_from" required></label>
         <label>Период: дата по<input type="date" name="date_to" required></label>
       </div>
       <label>Начальный баланс<input type="number" name="opening_balance" value="1500" min="-1000000" max="1000000" step="0.01" required></label>
     </section>
 
-    <section class="block">
+    <section class="block" id="income-section">
       <h1>3. Регулярные поступления <span class="opt">необязательно</span></h1>
       <div class="pair">
         <label>Зарплата / входящий перевод<input type="number" name="salary_amount" value="2400" min="0" max="1000000" step="0.01"></label>
@@ -85,7 +89,7 @@
       <label>Отправитель / назначение<input name="salary_sender" placeholder="Пусто — вымышленный работодатель страны" maxlength="80"></label>
     </section>
 
-    <section class="block">
+    <section class="block" id="scenario-section">
       <h1>4. Сценарий транзакций <span class="opt">свободное описание</span></h1>
       <div class="presets">
         {% for p in presets %}<button type="button" class="chip" data-text="{{ p.text }}">{{ p.title }}</button>{% endfor %}
@@ -100,13 +104,34 @@
     </section>
 
     <p id="error" class="error" role="alert" hidden></p>
-    <div class="actions">
+    <div class="actions" id="scenario-actions">
       <button type="button" id="preview-btn" class="secondary">Предпросмотр операций</button>
       <button type="submit" id="download-btn">Скачать PDF</button>
     </div>
   </form>
 
   <section id="result" class="card result" aria-live="polite">
+    <div class="catalog-entry"><button type="button" id="catalog-open" class="secondary">Каталог операций из отчётов</button></div>
+    <section id="catalog-panel" class="catalog-panel" hidden aria-label="Каталог операций">
+      <div class="catalog-heading"><div><p class="catalog-eyebrow">История из файлов</p><h2>Выберите операции</h2><p id="catalog-context" class="muted"></p></div>
+        <button type="button" id="catalog-rebuild" class="secondary">Сканировать отчёты</button></div>
+      <p class="muted small">Подбор по банку и стране счёта / шаблона, включая покупки за границей. Даты и суммы сохраняются из источника.</p>
+      <div class="catalog-filters">
+        <label>Поиск<input id="catalog-search" type="search" placeholder="Продавец или описание"></label>
+        <label>Валюта<select id="catalog-currency"><option value="">Все валюты</option>{% for code in currencies %}<option value="{{ code }}">{{ code }}</option>{% endfor %}</select></label>
+      </div>
+      <div class="catalog-switches"><label class="check" hidden><input type="checkbox" id="catalog-unknown"><span id="catalog-unknown-label">Без подтверждённой страны</span></label>
+        <label class="check"><input type="checkbox" id="catalog-synthetic"><span>Включить демо из репозитория</span></label></div>
+      <div class="catalog-status"><span id="catalog-status" role="status">Загрузка каталога…</span><button type="button" id="catalog-all" class="link">Выбрать страницу</button></div>
+      <div class="catalog-scroll"><table class="catalog-table"><thead><tr><th><span class="sr-only">Выбор</span></th><th>Дата</th><th>Операция и источник</th><th>Категория</th><th class="num">Сумма</th></tr></thead><tbody id="catalog-rows"></tbody></table></div>
+      <div class="catalog-pagination"><button type="button" id="catalog-prev" class="secondary">← Назад</button><span id="catalog-page"></span><button type="button" id="catalog-next" class="secondary">Далее →</button></div>
+      <div class="catalog-selection"><strong id="catalog-selected">Выбрано 0</strong><small id="catalog-period"></small><div class="catalog-buttons">
+        <button type="button" id="catalog-confirm" class="secondary" hidden>Подтвердить выбранную страну</button>
+        <button type="button" id="catalog-export" class="secondary" disabled>Скачать выбранные JSON</button>
+        <button type="button" id="catalog-preview" disabled>Собрать тестовый документ</button></div></div>
+      <p id="catalog-error" class="error" role="alert" hidden></p>
+      <details id="catalog-audit"><summary>Какие отчёты вошли в каталог</summary><div id="catalog-sources" class="catalog-sources"></div></details>
+    </section>
     <div id="empty" class="empty">
       <div id="template-preview" class="template-preview"></div>
       <p class="muted">Выберите банк, заполните поля и нажмите «Предпросмотр операций» или сразу «Скачать PDF».</p>
@@ -200,6 +225,7 @@
   const AI_STATUS = {{ ai_status|tojson }};
 </script>
 <script src="/static/app.js"></script>
+<script src="/static/catalog.js"></script>
 <script src="/static/editor.js"></script>
 </body>
 </html>

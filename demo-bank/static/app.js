@@ -81,6 +81,7 @@ function renderBank() {
     : templateThumb(bank));
   if (!form.currency.dataset.touched) form.currency.value = bank.default_currency;
   invalidate();
+  if (typeof loadTransactionCatalog === 'function' && catalogMode) loadTransactionCatalog(true);
 }
 form.bank_id.forEach((radio) => radio.addEventListener("change", renderBank));
 ["currency", "country"].forEach((name) => form[name].addEventListener("change", () => { form[name].dataset.touched = "1"; }));
@@ -91,6 +92,7 @@ form.country.addEventListener("change", () => {
   $("sample-editor").hidden = true;
   $("sample-select").replaceChildren(new Option('Загрузка примеров…', ''));
   loadSamples(selectedBank().id);
+  if (typeof loadTransactionCatalog === 'function' && catalogMode) loadTransactionCatalog(true);
   invalidate();
 });
 
@@ -133,6 +135,7 @@ function busy(button, label, on) {
 ["preview-btn", "download-btn"].forEach((id) => { $(id).dataset.label = $(id).textContent; });
 
 function show(st) {
+  $("catalog-panel").hidden = true;
   const money = (v) => new Intl.NumberFormat("ru-RU", { style: "currency", currency: st.currency }).format(v);
   $("title").textContent = `${st.bank.name} · ${st.account_holder}`;
   $("sub").textContent = `${st.iban_pretty} · ${st.country_name} · ${day(st.date_from)} – ${day(st.date_to)} · ${st.count} операций`;
@@ -250,6 +253,7 @@ function renderPDFPage() {
 $("page-prev").addEventListener('click', () => {pdfPreview.page -= 1;renderPDFPage();});
 $("page-next").addEventListener('click', () => {pdfPreview.page += 1;renderPDFPage();});
 function showNativePDF(url, pages, allowJson = false) {
+  $("catalog-panel").hidden = true;
   pdfPreview = {url,page:1,pages};
   const stored = /^\/api\/statements\/([^/]+)\.pdf$/.exec(url);
   const sample = /^\/api\/banks\/([^/]+)\/samples\/([^/]+)$/.exec(url);

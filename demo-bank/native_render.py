@@ -45,6 +45,18 @@ def render_native(statement):
             if result.returncode or not target.exists():
                 logging.error('Native renderer %s: %s',bank_id,result.stderr.decode(errors='replace')[-4000:])
                 raise NativeError(f'Не удалось собрать PDF {bank_id}. Проверьте данные примера и зависимости генератора.')
-            return target.read_bytes()
+            content=target.read_bytes()
+            if statement.get('_catalog_example') or raw.get('_catalog_example'):
+                import pymupdf
+                font_path=Path(__file__).resolve().parent.parent/'citadele-statement/assets/fonts/arialbd.ttf'
+                font=pymupdf.Font(fontfile=str(font_path));label='ТЕСТОВЫЙ ОБРАЗЕЦ'
+                with pymupdf.open(stream=content,filetype='pdf') as doc:
+                    for page in doc:
+                        if label in ' '.join(page.get_text().split()):continue
+                        page.insert_font(fontname='CATALOG_TEST',fontfile=str(font_path))
+                        page.insert_text(pymupdf.Point(page.rect.width-24-font.text_length(label,9),page.rect.height-12),
+                                         label,fontname='CATALOG_TEST',fontsize=9,color=(.7,0,.12))
+                    content=doc.tobytes(garbage=4,deflate=True)
+            return content
         except (OSError, subprocess.TimeoutExpired) as error:
             raise NativeError(f'Генератор {bank_id} недоступен или превысил время ожидания.') from error

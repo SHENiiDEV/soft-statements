@@ -363,5 +363,8 @@ register_editor(app, login_required, STATEMENTS, _remember)
 from data_editor import register_data_editor
 register_data_editor(app,login_required,STATEMENTS,_remember)
 
+from catalog_routes import register_catalog
+register_catalog(app,login_required,_remember)
+
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT") or 5050))

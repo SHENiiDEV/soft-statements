@@ -43,6 +43,7 @@ function dirty(){editorDirty=JSON.stringify(draftData)!==JSON.stringify(editor.d
 function setPath(path,value){let item=draftData;for(const key of path.slice(0,-1))item=item[key];item[path.at(-1)]=value;dirty();}
 function fields(value,path,container){
  for(const [key,item] of Object.entries(value)){
+  if(key.startsWith('_'))continue;
   if(path.length===0&&key==='transactions')continue;
   const current=[...path,key];const label=fieldNames[key]||key;
   if(item&&typeof item==='object'&&!Array.isArray(item)){
