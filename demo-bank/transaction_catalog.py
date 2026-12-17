@@ -355,7 +355,7 @@ def build_catalog(path=None):
                         if not op['date']:exclusions['unresolved_date']+=1;continue
                         normalized.append((position,op))
                     except (ValueError,TypeError,InvalidOperation):exclusions['invalid_row']+=1
-                signatures={(op['date'],op['merchant'].casefold(),op['amount'],op['currency']) for _,op in normalized}
+                signatures={(op['template_country'],op['date'],op['merchant'].casefold(),op['amount'],op['currency']) for _,op in normalized}
                 if item['kind']=='pdf' and signatures and signatures<=structured_signatures:
                     record.update(status='paired_json',reason='All purchase signatures match indexed JSON; use structured source')
                     source_records.append(record);stats['paired_pdf']+=1;continue
