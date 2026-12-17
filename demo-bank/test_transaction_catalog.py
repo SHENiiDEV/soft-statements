@@ -209,3 +209,23 @@ def test_catalog_preview_marks_a_non_citadele_template():
 
 def test_incoming_label_is_not_imported_as_purchase_even_if_source_column_is_debit():
     assert catalog.expense_reason('Example UAB','ĮEINANTIS MOMENTINIS MOKĖJIMAS','',catalog.money('-12'))=='incoming_label'
+
+
+def test_snapshot_recategorization_preserves_source_data(dataset,monkeypatch):
+    db,_=dataset
+    with catalog.connect(db) as conn:
+        conn.execute("UPDATE operations SET description='Uber Eats', category='Taxi' WHERE merchant='Bakery'")
+    monkeypatch.setattr(catalog,'_sample_files',lambda bank:iter(()))
+    catalog.build_catalog(db)
+    item=catalog.query_catalog('citadele','LV',search='Bakery',path=db)['items'][0]
+    assert (item['category'],item['date'],item['amount'])==('Restaurant','2021-01-04','-3.00')
+
+
+def test_demo_only_is_distinct_from_empty_search(dataset):
+    db,_=dataset
+    assert not catalog.query_catalog('citadele','LV',search='missing',path=db)['demo_only']
+    with catalog.connect(db) as conn:
+        conn.execute('UPDATE operations SET synthetic=1')
+    assert catalog.query_catalog('citadele','LV',path=db)['demo_only']
+    assert not catalog.query_catalog('citadele','LT',path=db)['demo_only']
+    assert catalog.query_catalog('citadele','LV',synthetic=True,path=db)['total']==3

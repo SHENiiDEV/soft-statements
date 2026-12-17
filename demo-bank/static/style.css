@@ -209,3 +209,13 @@ a.secondary-link {color:var(--brand);background:#fff;border:1px solid var(--bran
 @media(max-width:700px){.catalog-heading{display:block}.catalog-heading>button{margin-top:12px}.catalog-filters{grid-template-columns:1fr}.catalog-selection{bottom:4px}.catalog-buttons button{flex:1 1 100%}.catalog-audit-row{display:block}.catalog-audit-row small{display:block;margin-top:4px}}
 .catalog-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
 .catalog-selection small{color:#526174;line-height:1.4}
+.company-directory { margin: 0 0 14px; color: #526174; font-size: 13px; }
+.company-directory summary { color: #244d73; font-weight: 600; cursor: pointer; }
+.company-directory[open] { background: #f4f7fa; border-radius: 8px; padding: 14px; }
+.company-directory label { max-width: 290px; }
+.company-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 12px 0; }
+.company-links a, .catalog-panel button.link { color: #244d73; text-decoration: underline; text-underline-offset: 3px; }
+.catalog-choice { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
+.catalog-choice button { font-size: 12px; }
+#catalog-selection-list { max-height: 150px; overflow: auto; font-size: 12px; }
+#catalog-selection-list strong { white-space: nowrap; }

@@ -39,7 +39,7 @@ def is_commission_transaction(tx_type: str, tx_details: str = "") -> bool:
     t_upper = (tx_type or "").upper()
     d_upper = (tx_details or "").upper()
     fee_keywords = [
-        "KOM.MOK",
+        "KOM.MOK", "KOMISIJAS MAKSA",
         "KOMISINIS",
         "MOKESTIS UŽ",
         "MOKESTIS UZ",

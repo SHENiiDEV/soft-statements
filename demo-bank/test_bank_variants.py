@@ -68,7 +68,7 @@ def test_latvia_test_label_on_every_page():
             assert labels[0]['bbox'][3]<page.rect.height
 
 
-def test_citadele_country_selects_latvian_portrait_or_original_lithuanian_layout():
+def test_citadele_languages_share_landscape_grid():
     from copy import deepcopy
     import pymupdf
     st=compute_statement(parse_form(form(country='LV')), [dict(date='2026-09-01',time='12:00',merchant='Test Example',amount=Decimal('-12.50'))])
@@ -77,7 +77,10 @@ def test_citadele_country_selects_latvian_portrait_or_original_lithuanian_layout
     lt=deepcopy(raw);lt['country']='LT'
     with pymupdf.open(stream=render_native({'bank':st['bank'],'_native_data':raw}),filetype='pdf') as lv_doc, pymupdf.open(stream=render_native({'bank':st['bank'],'_native_data':lt}),filetype='pdf') as lt_doc:
         assert len(lv_doc)==len(lt_doc)==1
-        assert lv_doc[0].rect==pymupdf.Rect(0,0,612,792)
+        assert lv_doc[0].rect==lt_doc[0].rect
+        def grid(page):
+            return [d['rect'] for d in page.get_drawings() if d['rect'].y0>=188]
+        assert grid(lv_doc[0]) and grid(lv_doc[0])==grid(lt_doc[0])
         assert lt_doc[0].rect.width>lt_doc[0].rect.height
         assert {f[3] for f in lv_doc[0].get_fonts()}=={f[3] for f in lt_doc[0].get_fonts()}
         assert 'Konta pārskats' in ' '.join(lv_doc[0].get_text().split())
@@ -95,7 +98,7 @@ def test_latvia_long_description_survives_page_breaks_and_preserves_totals():
         assert len(doc)>1
         text=' '.join(' '.join(page.get_text().split()) for page in doc)
         assert all(text.count(f'DETAIL_{n:03}')==1 for n in range(140))
-        assert '+99.00' in text
+        assert '99.00' in text
         assert all('ТЕСТОВЫЙ ОБРАЗЕЦ' in ' '.join(page.get_text().split()) for page in doc)
 
 
@@ -128,3 +131,17 @@ def test_legacy_pdf_sample_country_is_detected_from_its_contents(tmp_path,monkey
     monkeypatch.setenv('PRIVATE_SAMPLES_DIR',str(tmp_path))
     assert any(s['name']=='private/arbitrary-name.pdf' for s in samples('citadele','LV'))
     assert not any(s['name']=='private/arbitrary-name.pdf' for s in samples('citadele','LT'))
+
+
+def test_lv_fees_and_signed_amounts_in_landscape_grid():
+    raw = native_data(compute_statement(parse_form(form(country='LV')), []))
+    raw['transactions'] = [
+        dict(type='PIRKUMS', amount='-18.50'),
+        dict(type='Komisijas maksa', debit='1.25'),
+        dict(type='Ienākošais maksājums', credit='50.00'),
+    ]
+    pdf = render_native({'bank': {'id': 'citadele'}, '_native_data': raw})
+    text = ' '.join(PdfReader(BytesIO(pdf)).pages[0].extract_text().split())
+    assert '19.75' in text and '130.25' in text
+    assert '18.50 EUR' in text and '1.25 EUR' in text
+    assert 'Debets' in text and 'Kredīts' in text

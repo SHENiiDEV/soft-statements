@@ -9,6 +9,23 @@ let catalogMode = true;
 const catalogLimit = 50;
 const catalogBadgeOriginal = {text:$('ai-badge').textContent,title:$('ai-badge').title,className:$('ai-badge').className};
 
+// Reference links only. No transaction data is included in external URLs.
+const companyReferences = {
+  LV: ['Uzņēmumu reģistrs','https://info.ur.gov.lv/', 'SIA Rimi Latvia · 40003053029','https://www.rimi.lv/par-rimi/kontakti'],
+  LT: ['Registrų centras','https://www.registrucentras.lt/jar/p_en/', 'Maxima LT, UAB · 123033512','https://www.maxima.lt/kontaktai-ir-rekvizitai'],
+  EE: ['e-Äriregister','https://ariregister.rik.ee/eng', 'Rimi Eesti Food AS · 10263574','https://ariregister.rik.ee/eng/company/10263574'],
+  GB: ['Companies House','https://find-and-update.company-information.service.gov.uk/', 'Tesco Stores Limited · 00519500','https://find-and-update.company-information.service.gov.uk/company/00519500'],
+  RO: ['ONRC','https://myportal.onrc.ro/', 'Dante International S.A. · CUI 14399840','https://marketplace.emag.ro/infocenter/politica-de-confidentialitate/']
+};
+function showCompanyReference() {
+  const [name, url, company, source] = companyReferences[$('company-country').value];
+  $('company-register').textContent = name + ' ↗';
+  $('company-register').href = url;
+  $('company-source').textContent = company + ' ↗';
+  $('company-source').href = source;
+}
+$('company-country').addEventListener('change', showCompanyReference);
+
 function setCatalogMode(active) {
   catalogMode=active;
   const badge=$('ai-badge');
@@ -37,9 +54,24 @@ async function catalogFetch(url, options = {}) {
 function catalogPost(url, data) {
   return catalogFetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
 }
+function refreshPageSelection() {
+  $('catalog-all').textContent = catalogItems.length && catalogItems.every(item => catalogSelected.has(item.id))
+    ? 'Снять выбор со страницы' : 'Выбрать страницу';
+}
 function catalogSelection() {
+  refreshPageSelection();
   $('catalog-selected').textContent = `Выбрано ${catalogSelected.size} из 200`;
   const unknown = $('catalog-unknown').checked;
+  $('catalog-clear').hidden = !catalogSelected.size;
+  $('catalog-selection-details').hidden = !catalogSelected.size;
+  $('catalog-selection-list').replaceChildren(...Array.from(catalogSelected.values(), item => {
+    const line=el('div', undefined, 'catalog-audit-row');
+    const date = item.date ? day(item.date) : item.source_date || 'Без даты';
+    const title = item.group_count ? item.merchant : date + ' · ' + item.merchant;
+    const value = item.group_count ? `Операций в группе · ${item.group_count}` : item.amount + ' ' + item.currency;
+    line.append(el('span', title), el('strong', value));
+    return line;
+  }));
   $('catalog-export').disabled = !catalogSelected.size || unknown;
   $('catalog-preview').disabled = !catalogSelected.size || unknown;
   $('catalog-confirm').hidden = !unknown;
@@ -57,9 +89,15 @@ function showCatalog() {
   $('native-result').hidden = true;
 }
 async function loadTransactionCatalog(reset = false) {
+  clearTimeout(catalogSearchTimer);
   showCatalog();
   const bank = selectedBank();
   const context = `${bank.id}:${form.country.value}`;
+  if (context !== catalogContext) {
+    $('company-country').value = form.country.value;
+    showCompanyReference();
+    reset = true;
+  }
   if (reset) {
     catalogOffset = 0;
     catalogSelected.clear();
@@ -76,6 +114,9 @@ async function loadTransactionCatalog(reset = false) {
   catalogError('');
   $('catalog-context').textContent = `${bank.name} · ${COUNTRIES[form.country.value].name} (${form.country.value})`;
   $('catalog-status').textContent = 'Читаем операции…';
+  catalogItems = [];
+  $('catalog-rows').replaceChildren();
+  $('catalog-all').disabled = $('catalog-next').disabled = $('catalog-prev').disabled = true;
   const requestId = ++catalogRequest;
   const query = new URLSearchParams({bank_id:bank.id,country:form.country.value,limit:catalogLimit,offset:catalogOffset,
     search:$('catalog-search').value,currency:$('catalog-currency').value,
@@ -85,8 +126,10 @@ async function loadTransactionCatalog(reset = false) {
     if (requestId !== catalogRequest || catalogContext !== context) return;
     catalogItems = body.items;
     catalogTotal = body.total;
+    $('catalog-all').disabled = !body.items.length;
+    refreshPageSelection();
     $('catalog-unknown-label').textContent = `Без подтверждённой страны (${body.unknown})`;
-    $('catalog-status').textContent = `Найдено ${body.total} примеров`;
+    $('catalog-status').textContent = body.grouped ? `Продавцов найдено · ${body.total}` : `Операций найдено · ${body.total}`;
     $('catalog-rows').replaceChildren(...body.items.map(item => {
       const row = document.createElement('tr');
       const choice = document.createElement('input');
@@ -103,7 +146,7 @@ async function loadTransactionCatalog(reset = false) {
       const operation = document.createElement('td');
       operation.append(el('strong',item.merchant));
       if (item.merchant_country) operation.append(el('small',`Страна продавца: ${item.merchant_country}`,'catalog-source'));
-      operation.append(el('small',item.description,'catalog-description'));
+      if (item.description !== item.merchant) operation.append(el('small',item.description,'catalog-description'));
       if (item.repeated_sources > 1) operation.append(el('small',`Совпадает в ${item.repeated_sources} источниках`,'catalog-source'));
       operation.append(el('small',`${item.synthetic ? 'Демо из репозитория · ' : ''}${item.source_name}`,'catalog-source'));
       const price = item.group_count ? `${item.group_count} операций` : new Intl.NumberFormat('ru-RU',{style:'currency',currency:item.currency}).format(Number(item.amount));
@@ -114,7 +157,9 @@ async function loadTransactionCatalog(reset = false) {
     }));
     if (!body.items.length) {
       const row = document.createElement('tr');const cell = document.createElement('td');cell.colSpan=5;
-      cell.textContent = $('catalog-unknown').checked ? 'Для этого банка нет операций, ожидающих подтверждения страны.' :
+      cell.textContent = body.demo_only && !$('catalog-synthetic').checked
+        ? 'Для этого банка и страны есть только демо. Включите показ демо или импортируйте приватный каталог.'
+        : $('catalog-unknown').checked ? 'Для этого банка нет операций, ожидающих подтверждения страны.' :
         'Нет операций по этим фильтрам. Просканируйте отчёты или включите демо из репозитория.';
       row.append(cell);$('catalog-rows').append(row);
     }
@@ -126,6 +171,7 @@ async function loadTransactionCatalog(reset = false) {
 $('catalog-open').addEventListener('click',() => loadTransactionCatalog());
 $('source-mode').addEventListener('click',() => loadTransactionCatalog());
 $('scenario-mode').addEventListener('click',() => {
+  clearTimeout(catalogSearchTimer);
   setCatalogMode(false);$('catalog-panel').hidden=true;$('native-result').hidden=true;$('preview').hidden=true;$('empty').hidden=false;
   invalidate();
 });
@@ -133,7 +179,11 @@ $('catalog-prev').addEventListener('click',() => {catalogOffset=Math.max(0,catal
 $('catalog-next').addEventListener('click',() => {catalogOffset+=catalogLimit;loadTransactionCatalog();});
 for (const id of ['catalog-currency','catalog-unknown','catalog-synthetic']) $(id).addEventListener('change',() => loadTransactionCatalog(true));
 let catalogSearchTimer;
-$('catalog-search').addEventListener('input',() => {clearTimeout(catalogSearchTimer);catalogSearchTimer=setTimeout(() => loadTransactionCatalog(true),300);});
+$('catalog-search').addEventListener('input',() => {clearTimeout(catalogSearchTimer);catalogSearchTimer=setTimeout(() => {catalogOffset=0;loadTransactionCatalog();},300);});
+$('catalog-clear').addEventListener('click',() => {
+  catalogSelected.clear();
+  loadTransactionCatalog();
+});
 $('catalog-all').addEventListener('click',() => {
   const all = catalogItems.every(item => catalogSelected.has(item.id));
   for (const item of catalogItems) {
@@ -147,7 +197,7 @@ $('catalog-rebuild').addEventListener('click',async () => {
   try {
     const result = await catalogPost('/api/catalog/rebuild',{});
     await loadTransactionCatalog(true);
-    $('catalog-status').textContent=`Проверено ${result.files} файлов · в каталоге ${result.operations} операций`;
+    $('catalog-status').textContent=`По фильтрам ${catalogTotal} · во всех банках с демо ${result.operations} записей`;
     if ($('catalog-audit').open) loadCatalogSources();
   } catch (error) {catalogError(error.message);}
   finally {button.disabled=false;button.textContent='Сканировать отчёты';}

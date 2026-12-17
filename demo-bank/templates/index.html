@@ -120,12 +120,26 @@
         <label>Поиск<input id="catalog-search" type="search" placeholder="Продавец или описание"></label>
         <label>Валюта<select id="catalog-currency"><option value="">Все валюты</option>{% for code in currencies %}<option value="{{ code }}">{{ code }}</option>{% endfor %}</select></label>
       </div>
+      <details class="company-directory">
+        <summary>Сверить компанию с реестром</summary>
+        <p>Выберите страну регистрации продавца. Ссылки открываются отдельно, данные операций в реестр не передаются.</p>
+        <label>Страна компании<select id="company-country">
+          {% for code in ['LV','LT','EE','GB','RO'] %}<option value="{{ code }}">{{ countries[code].name }} ({{ code }})</option>{% endfor %}
+        </select></label>
+        <div class="company-links">
+          <a id="company-register" target="_blank" rel="noopener noreferrer"></a>
+          <a id="company-source" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+        <small>Пример для сверки реквизитов. Совпадение названия не подтверждает платёж.</small>
+      </details>
       <div class="catalog-switches"><label class="check" hidden><input type="checkbox" id="catalog-unknown"><span id="catalog-unknown-label">Без подтверждённой страны</span></label>
         <label class="check"><input type="checkbox" id="catalog-synthetic"><span>Включить демо из репозитория</span></label></div>
       <div class="catalog-status"><span id="catalog-status" role="status">Загрузка каталога…</span><button type="button" id="catalog-all" class="link">Выбрать страницу</button></div>
       <div class="catalog-scroll"><table class="catalog-table"><thead><tr><th><span class="sr-only">Выбор</span></th><th>Дата</th><th>Операция и источник</th><th>Категория</th><th class="num">Сумма</th></tr></thead><tbody id="catalog-rows"></tbody></table></div>
       <div class="catalog-pagination"><button type="button" id="catalog-prev" class="secondary">← Назад</button><span id="catalog-page"></span><button type="button" id="catalog-next" class="secondary">Далее →</button></div>
-      <div class="catalog-selection"><strong id="catalog-selected">Выбрано 0</strong><small id="catalog-period"></small><div class="catalog-buttons">
+      <div class="catalog-selection"><div class="catalog-choice"><strong id="catalog-selected">Выбрано 0</strong>
+          <button type="button" class="link" id="catalog-clear" hidden>Снять весь выбор</button></div>
+        <details id="catalog-selection-details" hidden><summary>Посмотреть выбранные операции</summary><div id="catalog-selection-list"></div></details><small id="catalog-period"></small><div class="catalog-buttons">
         <button type="button" id="catalog-confirm" class="secondary" hidden>Подтвердить выбранную страну</button>
         <button type="button" id="catalog-export" class="secondary" disabled>Скачать выбранные JSON</button>
         <button type="button" id="catalog-preview" disabled>Собрать тестовый документ</button></div></div>

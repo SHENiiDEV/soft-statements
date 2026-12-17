@@ -1,0 +1,53 @@
+{
+  "country": "LV",
+  "language": "lv",
+  "title": "Konta pārskats",
+  "currency": "EUR",
+  "meta": {
+    "generatedAt": "2026-10-01 12:00"
+  },
+  "labels": {
+    "debitTurnover": "Debeta apgrozījums EUR",
+    "creditTurnover": "Kredīta apgrozījums EUR"
+  },
+  "customer": {
+    "name": "Test Example",
+    "address": "1 Example Street, Test City",
+    "personalCode": "TEST-CODE-000",
+    "account": "LV00DEMO0000000000000",
+    "period": "01.09.2026 - 30.09.2026"
+  },
+  "bank": {
+    "name": "Swedbank",
+    "address": "Test sample",
+    "registerCode": "SAMPLE",
+    "swiftBic": "DEMOZZXX"
+  },
+  "summary": {
+    "openingBalanceDate": "01.09.2026",
+    "openingBalance": "100.00",
+    "closingBalanceDate": "30.09.2026",
+    "closingBalance": "137.50",
+    "debitTurnover": "12.50",
+    "creditTurnover": "50.00"
+  },
+  "transactions": [
+    {
+      "index": 1,
+      "date": "02.09.2026",
+      "party": "Example Bakery",
+      "details": "Pirkums ar karti",
+      "amount": "-12.50",
+      "balance": "87.50"
+    },
+    {
+      "index": 2,
+      "date": "04.09.2026",
+      "party": "Example Company",
+      "details": "Testa maksājums",
+      "amount": "50.00",
+      "balance": "137.50"
+    }
+  ],
+  "_catalog_example": true
+}

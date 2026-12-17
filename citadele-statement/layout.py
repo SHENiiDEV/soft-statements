@@ -4,6 +4,7 @@ Calculates text wrapping, cell baseline coordinates, row heights, and document p
 """
 from typing import List, Dict, Any, Tuple
 import pymupdf
+from copy import copy
 from constants import (
     COL_X, CELL_PADDING_LEFT, CELL_PADDING_RIGHT,
     FONT_SIZE_BODY, LINE_PITCH, ROW_BASE_HEIGHT,
@@ -34,11 +35,12 @@ def wrap_text_to_width(text: str, font: pymupdf.Font, font_size: float, max_widt
             else:
                 if curr_line:
                     lines.append(curr_line)
-                    curr_line = word
-                else:
-                    # Single word exceeds width: hard break
-                    lines.append(word)
-                    curr_line = ""
+                curr_line = ""
+                for char in word:
+                    if curr_line and font.text_length(curr_line + char, font_size) > max_width:
+                        lines.append(curr_line)
+                        curr_line = ""
+                    curr_line += char
         if curr_line:
             lines.append(curr_line)
     return lines
@@ -48,55 +50,15 @@ class LayoutRow:
     def __init__(self, tx: Dict[str, Any], font_reg: pymupdf.Font):
         self.raw_tx = tx
         
-        # Prepare cells for each column (0 to 7)
-        # Column 0: Date
-        c0_w = (COL_X[1] - COL_X[0]) - (CELL_PADDING_LEFT + CELL_PADDING_RIGHT)
-        if isinstance(tx.get("date"), list):
-            self.col0_lines = tx["date"]
-        else:
-            self.col0_lines = wrap_text_to_width(tx.get("date", ""), font_reg, FONT_SIZE_BODY, c0_w)
-            
-        # Column 1: Type (Tipas)
-        c1_w = (COL_X[2] - COL_X[1]) - (CELL_PADDING_LEFT + CELL_PADDING_RIGHT)
-        if isinstance(tx.get("type"), list):
-            self.col1_lines = tx["type"]
-        else:
-            self.col1_lines = wrap_text_to_width(tx.get("type", ""), font_reg, FONT_SIZE_BODY, c1_w)
-            
-        # Column 2: Payer/Beneficiary (Gavėjas / mokėtojas)
-        c2_w = (COL_X[3] - COL_X[2]) - (CELL_PADDING_LEFT + CELL_PADDING_RIGHT)
-        payer_val = tx.get("payer") or tx.get("counterparty") or ""
-        if isinstance(payer_val, list):
-            self.col2_lines = payer_val
-        else:
-            self.col2_lines = wrap_text_to_width(payer_val, font_reg, FONT_SIZE_BODY, c2_w)
-            
-        # Column 3: Purpose / Details (Paskirtis)
-        c3_w = (COL_X[4] - COL_X[3]) - (CELL_PADDING_LEFT + CELL_PADDING_RIGHT)
-        details_val = tx.get("details") or tx.get("purpose") or ""
-        if isinstance(details_val, list):
-            self.col3_lines = details_val
-        else:
-            self.col3_lines = wrap_text_to_width(details_val, font_reg, FONT_SIZE_BODY, c3_w)
-            
-        # Column 4: Payment No (Mokėjimo nr.)
-        c4_w = (COL_X[5] - COL_X[4]) - (CELL_PADDING_LEFT + CELL_PADDING_RIGHT)
-        pay_no_val = tx.get("pay_no") or tx.get("payment_no") or ""
-        if isinstance(pay_no_val, list):
-            self.col4_lines = pay_no_val
-        elif pay_no_val:
-            self.col4_lines = [str(pay_no_val)]
-        else:
-            self.col4_lines = []
-            
-        # Column 5: Bank Reference (Banko nuor.)
-        c5_w = (COL_X[6] - COL_X[5]) - (CELL_PADDING_LEFT + CELL_PADDING_RIGHT)
-        ref_val = tx.get("ref") or tx.get("bank_ref") or ""
-        if isinstance(ref_val, list):
-            self.col5_lines = ref_val
-        else:
-            self.col5_lines = wrap_text_to_width(ref_val, font_reg, FONT_SIZE_BODY, c5_w)
-            
+        values = (tx.get("date"), tx.get("type"), tx.get("payer") or tx.get("counterparty"),
+                  tx.get("details") or tx.get("purpose"), tx.get("pay_no") or tx.get("payment_no"),
+                  tx.get("ref") or tx.get("bank_ref"))
+        for index, value in enumerate(values):
+            width = COL_X[index + 1] - COL_X[index] - CELL_PADDING_LEFT - CELL_PADDING_RIGHT
+            if isinstance(value, list):
+                value = "\n".join(map(str, value))
+            setattr(self, f"col{index}_lines", wrap_text_to_width(value, font_reg, FONT_SIZE_BODY, width))
+
         # Column 6: Debit amount (Deb. suma)
         self.deb_val = tx.get("deb") or tx.get("debit")
         if self.deb_val is not None and str(self.deb_val).strip() and str(self.deb_val) != "0.00" and str(self.deb_val) != "0":
@@ -131,26 +93,32 @@ def plan_document_pages(rows: List[LayoutRow]) -> List[List[LayoutRow]]:
     Distributes rows across pages according to exact height limits.
     Page 1 starts at 203.36 pt. Continuation pages start at 28.35 pt.
     """
-    pages: List[List[LayoutRow]] = []
-    curr_page_rows: List[LayoutRow] = []
-    
-    # Page 1 capacity
-    curr_y = PAGE1_FIRST_ROW_Y
-    is_page_1 = True
-    
+    pages = [[]]
+    y = PAGE1_FIRST_ROW_Y
     for row in rows:
-        limit = PAGE_BOTTOM_LIMIT
-        if curr_y + row.height > limit and curr_page_rows:
-            # Row doesn't fit on current page, move to next page
-            pages.append(curr_page_rows)
-            curr_page_rows = [row]
-            curr_y = CONTINUATION_FIRST_ROW_Y + row.height
-            is_page_1 = False
-        else:
-            curr_page_rows.append(row)
-            curr_y += row.height
-            
-    if curr_page_rows or not pages:
-        pages.append(curr_page_rows)
-        
+        if y + row.height > PAGE_BOTTOM_LIMIT and pages[-1]:
+            pages.append([])
+            y = CONTINUATION_FIRST_ROW_Y
+        if y + row.height <= PAGE_BOTTOM_LIMIT:
+            pages[-1].append(row)
+            y += row.height
+            continue
+
+        # A single oversized operation can span pages. Amounts appear only once.
+        start = 0
+        while start < row.max_lines:
+            available = 1 + int((PAGE_BOTTOM_LIMIT - y - ROW_BASE_HEIGHT) / LINE_PITCH)
+            count = min(available, row.max_lines - start)
+            piece = copy(row)
+            for column in range(8):
+                field = f"col{column}_lines"
+                setattr(piece, field, getattr(row, field)[start:start + count])
+            piece.max_lines = count
+            piece.height = ROW_BASE_HEIGHT + (count - 1) * LINE_PITCH
+            pages[-1].append(piece)
+            y += piece.height
+            start += count
+            if start < row.max_lines:
+                pages.append([])
+                y = CONTINUATION_FIRST_ROW_Y
     return pages

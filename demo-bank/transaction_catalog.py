@@ -95,6 +95,19 @@ def country_of(value):
     return (candidates[-1],'descriptor_code') if candidates else (None,'unresolved')
 
 
+def expense_category(text):
+    # Match specific services before general brands (e.g. Uber Eats vs Uber).
+    if re.search(r'\b(?:UBER[ *.-]*EATS|BOLT[ *.-]*FOOD|FOOD[ *.-]*BOLT|GREGGS)\b',text,re.I):
+        return 'Restaurant'
+    if re.search(r'\b(?:BOOTS UK|BOOTS PHARMACY)\b',text,re.I):
+        return 'Pharmacy'
+    if re.search(r'\b(?:NX BUS|TFL TRAVEL|LONDON UNDERGROUND)\b',text,re.I):
+        return 'Transport'
+    if re.search(r'\b(?:ONE STOP|LONDIS|MORRISONS|SELVER|PRISMA)\b',text,re.I):
+        return 'Groceries'
+    return category_of(text)
+
+
 def category_of(text):
     for name,pattern in CAT_WORDS.items():
         if re.search(pattern,text,re.I):return name
@@ -156,7 +169,7 @@ def normalize(bank,tx,currency,template_country,synthetic,year=None,last_date=No
     exclusion=expense_reason(merchant,raw_text,kind,signed)
     return dict(date=date,source_date=clean(source_date),merchant=merchant[:250],description=raw_text,
                 amount=f'{signed:.2f}',currency=currency,merchant_country=country,country_evidence=evidence,
-                category=tx.get('category') if tx.get('category') in CAT_WORDS else category_of(raw_text),
+                category=tx.get('category') if tx.get('category') in CAT_WORDS else expense_category(raw_text),
                 exclusion=exclusion,kind=kind,template_country=template_country)
 
 
@@ -191,7 +204,7 @@ def pdf_rows(bank,path,template_country):
     year_match=re.search(r'(?<!\d)((?:19|20)\d{2})(?!\d)',all_text[:2200])
     year=int(year_match.group(1)) if year_match else None
     config=LAYOUTS[bank]
-    if bank=='citadele' and template_country=='LV':config=(612,113,349,[(518,564,0)])
+    if bank=='citadele' and template_country=='LV' and doc[0].rect.height>doc[0].rect.width:config=(612,113,349,[(518,564,0)])
     last_date=None
     def page_data(page):
         scale=page.rect.width/config[0]
@@ -385,6 +398,10 @@ def build_catalog(path=None):
             source['reason']='Imported catalog snapshot; original file is not on this server.'
         retained_ids={r['id'] for r in retained}
         retained_ops=[dict(r) for r in db.execute('SELECT * FROM operations') if r['source_id'] in retained_ids]
+        # A server may have only the imported snapshot, with no private files to reparse.
+        for op in retained_ops:
+            if op['category'] == category_of(op['description']):
+                op['category'] = expense_category(op['description'])
         source_records.extend(retained);ops.extend(retained_ops)
         db.execute('DELETE FROM operations');db.execute('DELETE FROM sources')
         for table,records in [('sources',source_records),('operations',ops)]:
@@ -409,7 +426,10 @@ def query_catalog(bank,country,currency=None,search='',unknown=False,synthetic=F
                     FROM catalog_examples o JOIN sources s ON s.id=o.source_id LEFT JOIN country_overrides c ON c.operation_id=o.id
                     WHERE {where} ORDER BY o.date DESC,o.merchant,o.id LIMIT ? OFFSET ?''',args+[min(max(limit,1),200),max(offset,0)]).fetchall()
         unknown_count=db.execute('SELECT COUNT(*) FROM catalog_examples o LEFT JOIN country_overrides c ON c.operation_id=o.id WHERE o.bank_id=? AND COALESCE(c.country,o.merchant_country) IS NULL AND o.synthetic=0',(bank,)).fetchone()[0]
-    return dict(total=total,unknown=unknown_count,items=[dict(r) for r in rows])
+        demo_only = not total and not synthetic and db.execute(
+            'SELECT MIN(synthetic) FROM operations WHERE bank_id=? AND template_country=?',
+            (bank,country)).fetchone()[0] == 1
+    return dict(total=total,unknown=unknown_count,items=[dict(r) for r in rows],demo_only=demo_only)
 
 
 def unresolved_merchants(bank,search='',limit=50,offset=0,path=None):
